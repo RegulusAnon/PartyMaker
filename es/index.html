@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" data-pm-lang="es" data-pm-root="../">
+<head>
+<!-- Gerado por tools/gen-langs.py a partir de ../index.html. Não edite à mão. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party Maker — editor de fichas de partidos políticos</title>
+<meta name="description" content="Editor de fichas de partidos políticos al estilo de Wikipedia, con vista previa en vivo y exportación a PNG, wikitexto, HTML y JSON.">
+<meta name="theme-color" content="#3366cc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='3' fill='%23f8f9fa' stroke='%23a2a9b1' stroke-width='2'/%3E%3Crect x='4' y='4' width='24' height='7' fill='%23c8102e'/%3E%3Crect x='6' y='15' width='8' height='2' fill='%23202122'/%3E%3Crect x='16' y='15' width='10' height='2' fill='%2354595d'/%3E%3Crect x='6' y='21' width='8' height='2' fill='%23202122'/%3E%3Crect x='16' y='21' width='10' height='2' fill='%2354595d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<!-- html2canvas é servido do próprio repositório (sem CDN): funciona offline -->
+<script src="../vendor/html2canvas.min.js" defer></script>
+<script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#ed" data-i18n="skip">Pular para o editor</a>
+
+<header class="top">
+  <div class="brand">
+    <b>Party Maker</b>
+    <span data-i18n="tagline">editor de infobox de partido político</span>
+  </div>
+  <div class="acts" role="toolbar" aria-label="Acciones">
+    <label class="vh" for="preset" data-i18n="presets">Exemplos</label>
+    <select id="preset" title="Exemplos"></select>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="btn ic2" id="bUndo" data-a="undo" title="Desfazer (Ctrl+Z)" aria-label="Deshacer">↶</button>
+    <button class="btn ic2" id="bRedo" data-a="redo" title="Refazer (Ctrl+Y)" aria-label="Rehacer">↷</button>
+    <button class="btn" data-a="new" data-i18n="new">Limpar</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="btn" data-a="open" data-i18n="open">Abrir</button>
+    <button class="btn" data-a="save" data-i18n="save">Salvar JSON</button>
+    <button class="btn" data-a="share" data-i18n="share">Link</button>
+    <button class="btn" data-a="html" data-i18n="html">HTML</button>
+    <button class="btn" data-a="wiki" data-i18n="wikitext">Wikitext</button>
+    <button class="btn pri" data-a="png" data-i18n="png">Exportar PNG</button>
+    <span class="sep" aria-hidden="true"></span>
+    <label class="vh" for="uiLang">Idioma</label>
+    <select id="uiLang" title="Idioma da interface">
+      <option value="pt">Português</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="ru">Русский</option>
+    </select>
+    <button class="btn ic2" data-a="theme" id="bTheme" title="Tema claro/escuro" aria-label="Tema claro/oscuro">◐</button>
+  </div>
+</header>
+
+<nav class="mtabs" aria-label="Paneles">
+  <button data-v="ed" class="on" data-i18n="tabEditor">Editor</button>
+  <button data-v="pv" data-i18n="tabPreview">Prévia</button>
+</nav>
+
+<main class="work" id="work" data-m="ed">
+  <section class="ed" id="ed" aria-label="Editor" tabindex="-1"></section>
+
+  <section class="pv" aria-label="Vista previa">
+    <div class="pvbar">
+      <div class="seg" id="viewSeg" role="group" aria-label="Modo de vista">
+        <button data-a="view" data-v="article" class="on" data-i18n="viewArticle">Artigo</button>
+        <button data-a="view" data-v="box" data-i18n="viewBox">Só a caixa</button>
+      </div>
+      <label class="chk mini"><input type="checkbox" id="zoomFit"> <span data-i18n="zoom2">Ampliar 150%</span></label>
+      <span class="mini hint" data-i18n="clickHint">Clique numa linha da caixa para editá-la.</span>
+    </div>
+    <article class="sheet" id="sheet" aria-live="polite"></article>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox" id="mbox"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="fileJson" accept=".json,application/json" hidden>
+<input type="file" id="fileImg" accept="image/*" hidden>
+<!-- área fora da tela usada para gerar o PNG -->
+<div id="cap" aria-hidden="true"></div>
+
+<noscript><p style="padding:2em">Party Maker necesita JavaScript activado.</p></noscript>
+</body>
+</html>

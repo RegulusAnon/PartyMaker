@@ -78,11 +78,6 @@ The infobox CSS lives in `script.js` (the `BOX_CSS` constant) so the preview, th
 
 The language pages share the root's `style.css`, `script.js` and `vendor/`. After changing `index.html`, run `python3 tools/gen-langs.py` to update them; GitHub Actions rejects the push if they are out of date.
 
-## 100% GitHub hosting
-
-- **GitHub Actions** checks the syntax, the files and the language pages on every push/PR.
-- **GitHub Pages** publishes the site automatically on every push to `main` (in *Settings → Pages*, the source must be **GitHub Actions**).
-- No server, database, build step or npm dependencies.
 
 ## Credits
 

@@ -78,12 +78,6 @@ O CSS da infobox fica em `script.js` (constante `BOX_CSS`) para que prévia, PNG
 
 As páginas de idioma usam os mesmos `style.css`, `script.js` e `vendor/` da raiz. Ao mudar o `index.html`, rode `python3 tools/gen-langs.py` para atualizá-las; o GitHub Actions recusa o push se elas estiverem desatualizadas. As traduções ficam em `script.js` (constante `I18N`).
 
-## Hospedagem 100% GitHub
-
-- **GitHub Actions** verifica a sintaxe, os arquivos e as páginas de idioma a cada push/PR.
-- **GitHub Pages** publica o site automaticamente a cada push na `main` (em *Settings → Pages*, a fonte deve ser **GitHub Actions**).
-- Sem servidor, banco de dados, build ou dependências npm.
-
 ## Créditos
 
 - Desenvolvimento: **Patheon Team**.

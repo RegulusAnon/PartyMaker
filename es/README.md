@@ -78,12 +78,6 @@ El CSS de la ficha está en `script.js` (constante `BOX_CSS`) para que la vista 
 
 Las páginas de idioma usan los mismos `style.css`, `script.js` y `vendor/` de la raíz. Al cambiar `index.html`, ejecuta `python3 tools/gen-langs.py` para actualizarlas; GitHub Actions rechaza el push si están desactualizadas.
 
-## Alojamiento 100 % en GitHub
-
-- **GitHub Actions** verifica la sintaxis, los archivos y las páginas de idioma en cada push/PR.
-- **GitHub Pages** publica el sitio automáticamente en cada push a `main` (en *Settings → Pages*, la fuente debe ser **GitHub Actions**).
-- Sin servidor, base de datos, compilación ni dependencias de npm.
-
 ## Créditos
 
 - Desarrollo: **Patheon Team**.

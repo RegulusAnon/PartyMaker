@@ -38,11 +38,13 @@ O projeto é salvo automaticamente no navegador (`localStorage`). Para levá-lo 
 - **Imagens:** logo, bandeira do partido e símbolo eleitoral, por upload local (com miniatura) ou URL, com largura ajustável, largura total e legenda.
 - **Cores** oficiais e de facto ilimitadas (seletor + hex + nome); a primeira oficial colore o cabeçalho.
 - **Listas dinâmicas** (adicionar, remover, arrastar ou mover por setas): cargos e líderes, trajetória (cisão, fusão, antecessor, sucessor), ideologias, filiações, alas, câmaras, campos personalizados (linha, cabeçalho ou texto largo).
-- **Posição política** em texto, com **espectro visual** opcional e campos separados **social/fiscal**.
+- **Posição política** em texto, com **espectro visual** opcional e campos separados **social/fiscal**. Também opcional: **compasso político** de dois eixos (econômico esquerda/direita × social libertário/autoritário, de −10 a +10), com quadrantes coloridos. Dá para arrastar o ponto ou usar os controles deslizantes. O compasso entra na caixa, no PNG e, como comentário, no wikitext.
 - **Organização:** sede, jornal, think tank, membros + ano, religião.
 - **Representação:** câmaras com barra de composição "assentos / total" (cor da barra ajustável).
 - **Resultados eleitorais:** tabela editável (linhas e colunas livres) dentro da caixa.
 - **Ordem das seções** por arrastar e soltar, com opção de ocultar cada seção ou dar-lhe um cabeçalho colorido.
+- **Notas (opcional):** uma nota por linha, exibidas numeradas no rodapé da caixa e exportadas como `footnotes` no wikitext.
+- **Ala paramilitar / braço armado** entre as sugestões de alas, para partidos reais ou hipotéticos.
 - **Mostrar/ocultar campos vazios.**
 - **Desfazer/refazer** (Ctrl+Z / Ctrl+Y) e **Limpar**.
 - **Exportações:**
@@ -52,6 +54,7 @@ O projeto é salvo automaticamente no navegador (`localStorage`). Para levá-lo 
   - **JSON** do projeto (com imagens embutidas) para salvar/abrir.
   - **Link compartilhável:** o projeto vai comprimido no próprio link (`#p=…`), sem servidor.
 - **Exemplos fictícios:** Partido da Aurora Democrática, União Liberal Conservadora, Aliança Verde Federal.
+- **Exemplos reais**, com dados das infoboxes da Wikipedia em inglês (dezembro de 2026): Partido Comunista da União Soviética, Partido Nacional Fascista, Partido de Ação Popular (Singapura), Partido Liberal Democrata (Japão) e MPLA (Angola). Usam todos os recursos: cores, assentos, resultados eleitorais, alas, espectro, compasso e notas. As posições no compasso são estimativas editoriais, não vêm da Wikipedia.
 - **Cinco idiomas:** português, inglês, espanhol, francês e russo, cada um com a sua página (`/`, `/en/`, `/es/`, `/fr/`, `/ru/`) e o seu README. O seletor de idioma troca de página sem perder o projeto, e os rótulos da caixa podem ficar num idioma diferente do da interface.
 - **Tema claro/escuro**, layout responsivo (abas Editor/Prévia no celular), navegação por teclado, rótulos acessíveis e foco visível.
 - **Funciona offline**: nenhuma CDN; o `html2canvas` está em `vendor/`.
@@ -71,12 +74,11 @@ tools/gen-langs.py         gera en/ es/ fr/ ru/index.html a partir do index.html
 style.css                  estilos da interface
 script.js                  estado, editor, infobox (CSS em BOX_CSS), exportações, traduções
 vendor/html2canvas.min.js  html2canvas 1.4.1 (MIT)
-.github/workflows/pages.yml  verificação + publicação no GitHub Pages
 ```
 
 O CSS da infobox fica em `script.js` (constante `BOX_CSS`) para que prévia, PNG e HTML exportado usem exatamente as mesmas regras.
 
-As páginas de idioma usam os mesmos `style.css`, `script.js` e `vendor/` da raiz. Ao mudar o `index.html`, rode `python3 tools/gen-langs.py` para atualizá-las; o GitHub Actions recusa o push se elas estiverem desatualizadas. As traduções ficam em `script.js` (constante `I18N`).
+As páginas de idioma usam os mesmos `style.css`, `script.js` e `vendor/` da raiz. Ao mudar o `index.html`, rode `python3 tools/gen-langs.py` para atualizá-las. As traduções ficam em `script.js` (constante `I18N`).
 
 ## Créditos
 

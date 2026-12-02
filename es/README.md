@@ -38,11 +38,13 @@ El proyecto se guarda automáticamente en el navegador (`localStorage`). Para ll
 - **Imágenes:** logo, bandera del partido y símbolo electoral, por subida local (con miniatura) o URL, con ancho ajustable, ancho completo y pie de imagen.
 - **Colores oficiales y de facto ilimitados** (selector + hex + nombre); el primer color oficial rellena la cabecera.
 - **Listas dinámicas** (añadir, quitar, arrastrar o mover con flechas): cargos y líderes, trayectoria (escisión, fusión, predecesor, sucesor), ideologías, afiliaciones, alas, cámaras, campos personalizados (fila, cabecera o texto ancho).
-- **Posición política** en texto, con **espectro visual** opcional y campos separados **social/fiscal**.
+- **Posición política** en texto, con **espectro visual** opcional y campos separados **social/fiscal**. También opcional: **brújula política** de dos ejes (económico izquierda/derecha × social libertario/autoritario, de −10 a +10) con cuadrantes de colores. Arrastra el punto o usa los controles. Aparece en la ficha, en el PNG y, como comentario, en el wikitexto.
 - **Organización:** sede, periódico, think tank, afiliados + año, religión.
 - **Representación:** cámaras con barra de composición "escaños / total" (color de la barra ajustable).
 - **Resultados electorales:** tabla editable (filas y columnas libres) dentro de la ficha.
 - **Orden de las secciones** arrastrando y soltando, con opción de ocultar cada sección o darle una cabecera de color.
+- **Notas (opcional):** una nota por línea, numeradas al pie de la ficha y exportadas como `footnotes` en el wikitexto.
+- **Ala paramilitar / brazo armado** entre las sugerencias de alas, para partidos reales o hipotéticos.
 - **Mostrar/ocultar campos vacíos.**
 - **Deshacer/rehacer** (Ctrl+Z / Ctrl+Y) y **Limpiar**.
 - **Exportaciones:**
@@ -52,6 +54,7 @@ El proyecto se guarda automáticamente en el navegador (`localStorage`). Para ll
   - **JSON** del proyecto (con imágenes incrustadas) para guardar/abrir.
   - **Enlace para compartir:** el proyecto va comprimido dentro del propio enlace (`#p=…`), sin servidor.
 - **Ejemplos ficticios:** Partido de la Aurora Democrática, Unión Liberal Conservadora, Alianza Verde Federal.
+- **Ejemplos reales**, con datos de las fichas de la Wikipedia en inglés (diciembre de 2026): Partido Comunista de la Unión Soviética, Partido Nacional Fascista, Partido de Acción Popular (Singapur), Partido Liberal Democrático (Japón) y MPLA (Angola). Usan todas las funciones: colores, escaños, resultados electorales, alas, espectro, brújula y notas. Las posiciones en la brújula son estimaciones editoriales, no datos de Wikipedia.
 - **Cinco idiomas:** portugués, inglés, español, francés y ruso, cada uno con su página (`/`, `/en/`, `/es/`, `/fr/`, `/ru/`) y su README. El selector de idioma cambia de página sin perder el proyecto, y las etiquetas de la ficha pueden estar en un idioma distinto al de la interfaz.
 - **Tema claro/oscuro**, diseño adaptable (pestañas Editor/Vista previa en el móvil), navegación por teclado, etiquetas accesibles y foco visible.
 - **Funciona sin conexión**: ninguna CDN; `html2canvas` está en `vendor/`.
@@ -71,12 +74,11 @@ tools/gen-langs.py         genera en/ es/ fr/ ru/index.html a partir de index.ht
 style.css                  estilos de la interfaz
 script.js                  estado, editor, ficha (CSS en BOX_CSS), exportaciones, traducciones (I18N)
 vendor/html2canvas.min.js  html2canvas 1.4.1 (MIT)
-.github/workflows/pages.yml  verificación + publicación en GitHub Pages
 ```
 
 El CSS de la ficha está en `script.js` (constante `BOX_CSS`) para que la vista previa, el PNG y el HTML exportado usen exactamente las mismas reglas.
 
-Las páginas de idioma usan los mismos `style.css`, `script.js` y `vendor/` de la raíz. Al cambiar `index.html`, ejecuta `python3 tools/gen-langs.py` para actualizarlas; GitHub Actions rechaza el push si están desactualizadas.
+Las páginas de idioma usan los mismos `style.css`, `script.js` y `vendor/` de la raíz. Al cambiar `index.html`, ejecuta `python3 tools/gen-langs.py` para actualizarlas.
 
 ## Créditos
 

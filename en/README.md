@@ -38,11 +38,13 @@ Your project is saved automatically in the browser (`localStorage`). To move it 
 - **Images:** logo, party flag and election symbol, by local upload (with thumbnail) or URL, with adjustable width, full width and caption.
 - **Unlimited official and de facto colours** (picker + hex + name); the first official colour fills the header.
 - **Dynamic lists** (add, remove, drag or move with arrows): positions and leaders, lineage (split, merger, predecessor, successor), ideologies, affiliations, wings, chambers, custom fields (row, header or wide text).
-- **Political position** as text, with an optional **visual spectrum** and separate **social/fiscal** fields.
+- **Political position** as text, with an optional **visual spectrum** and separate **social/fiscal** fields. Also optional: a two-axis **political compass** (economic left/right × social libertarian/authoritarian, −10 to +10) with coloured quadrants. Drag the dot or use the sliders. It appears in the box, in the PNG and, as a comment, in the wikitext.
 - **Organisation:** headquarters, newspaper, think tank, membership + year, religion.
 - **Representation:** chambers with a "seats / total" composition bar (adjustable bar colour).
 - **Election results:** an editable table (free rows and columns) inside the box.
 - **Section order** by drag and drop, with the option to hide each section or give it a coloured header.
+- **Notes (optional):** one note per line, shown numbered at the bottom of the box and exported as `footnotes` in the wikitext.
+- **Paramilitary wing / armed wing** among the wing suggestions, for real or hypothetical parties.
 - **Show/hide empty fields.**
 - **Undo/redo** (Ctrl+Z / Ctrl+Y) and **Clear**.
 - **Exports:**
@@ -52,6 +54,7 @@ Your project is saved automatically in the browser (`localStorage`). To move it 
   - Project **JSON** (with embedded images) to save/open.
   - **Shareable link:** the project is compressed into the link itself (`#p=…`), no server involved.
 - **Fictional examples:** Democratic Dawn Party, Liberal Conservative Union, Federal Green Alliance.
+- **Real examples**, using data from the English Wikipedia infoboxes (December 2026): Communist Party of the Soviet Union, National Fascist Party, People's Action Party (Singapore), Liberal Democratic Party (Japan) and MPLA (Angola). They use every feature: colours, seats, election results, wings, spectrum, compass and notes. Compass positions are editorial estimates, not Wikipedia data.
 - **Five languages:** Portuguese, English, Spanish, French and Russian, each with its own page (`/`, `/en/`, `/es/`, `/fr/`, `/ru/`) and README. The language picker switches pages without losing your project, and the box labels can use a different language from the interface.
 - **Light/dark theme**, responsive layout (Editor/Preview tabs on mobile), keyboard navigation, accessible labels and visible focus.
 - **Works offline**: no CDN; `html2canvas` lives in `vendor/`.
@@ -71,13 +74,11 @@ tools/gen-langs.py         generates en/ es/ fr/ ru/index.html from index.html
 style.css                  interface styles
 script.js                  state, editor, infobox (CSS in BOX_CSS), exports, translations (I18N)
 vendor/html2canvas.min.js  html2canvas 1.4.1 (MIT)
-.github/workflows/pages.yml  checks + GitHub Pages deployment
 ```
 
 The infobox CSS lives in `script.js` (the `BOX_CSS` constant) so the preview, the PNG and the exported HTML all use exactly the same rules.
 
-The language pages share the root's `style.css`, `script.js` and `vendor/`. After changing `index.html`, run `python3 tools/gen-langs.py` to update them; GitHub Actions rejects the push if they are out of date.
-
+The language pages share the root's `style.css`, `script.js` and `vendor/`. After changing `index.html`, run `python3 tools/gen-langs.py` to update them.
 
 ## Credits
 

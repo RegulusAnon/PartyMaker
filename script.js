@@ -247,6 +247,61 @@ const I18N = {
 };
 const LANGS = Object.keys(I18N);
 const LANG_OPTS = [['pt', 'Português'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['ru', 'Русский']];
+
+/* compasso político (opcional): textos da interface e rótulos da caixa nos 5 idiomas */
+const PC_I18N = {
+  pt: { ui: { pc: 'Mostrar compasso político (opcional)', pcEcoUi: 'Eixo econômico', pcSocUi: 'Eixo social', pcCap: 'Mostrar coordenadas abaixo', pcCenter: 'Centralizar', pcNote: 'Arraste o ponto ou use os controles. Econômico: −10 (esquerda) a +10 (direita). Social: −10 (libertário) a +10 (autoritário).' },
+        box: { pcTitle: 'Compasso político', pcAuth: 'Autoritário', pcLib: 'Libertário', pcLeft: 'Esquerda', pcRight: 'Direita', pcEco: 'Econômico (esquerda/direita)', pcSoc: 'Social (libertário/autoritário)' } },
+  en: { ui: { pc: 'Show political compass (optional)', pcEcoUi: 'Economic axis', pcSocUi: 'Social axis', pcCap: 'Show coordinates below', pcCenter: 'Centre', pcNote: 'Drag the dot or use the sliders. Economic: −10 (left) to +10 (right). Social: −10 (libertarian) to +10 (authoritarian).' },
+        box: { pcTitle: 'Political compass', pcAuth: 'Authoritarian', pcLib: 'Libertarian', pcLeft: 'Left', pcRight: 'Right', pcEco: 'Economic left/right', pcSoc: 'Social libertarian/authoritarian' } },
+  es: { ui: { pc: 'Mostrar brújula política (opcional)', pcEcoUi: 'Eje económico', pcSocUi: 'Eje social', pcCap: 'Mostrar coordenadas debajo', pcCenter: 'Centrar', pcNote: 'Arrastra el punto o usa los controles. Económico: −10 (izquierda) a +10 (derecha). Social: −10 (libertario) a +10 (autoritario).' },
+        box: { pcTitle: 'Brújula política', pcAuth: 'Autoritario', pcLib: 'Libertario', pcLeft: 'Izquierda', pcRight: 'Derecha', pcEco: 'Económico (izquierda/derecha)', pcSoc: 'Social (libertario/autoritario)' } },
+  fr: { ui: { pc: 'Afficher la boussole politique (facultatif)', pcEcoUi: 'Axe économique', pcSocUi: 'Axe social', pcCap: 'Afficher les coordonnées dessous', pcCenter: 'Centrer', pcNote: 'Faites glisser le point ou utilisez les curseurs. Économique : −10 (gauche) à +10 (droite). Social : −10 (libertaire) à +10 (autoritaire).' },
+        box: { pcTitle: 'Boussole politique', pcAuth: 'Autoritaire', pcLib: 'Libertaire', pcLeft: 'Gauche', pcRight: 'Droite', pcEco: 'Économique (gauche/droite)', pcSoc: 'Social (libertaire/autoritaire)' } },
+  ru: { ui: { pc: 'Показать политический компас (необязательно)', pcEcoUi: 'Экономическая ось', pcSocUi: 'Социальная ось', pcCap: 'Показывать координаты под компасом', pcCenter: 'В центр', pcNote: 'Перетащите точку или используйте ползунки. Экономика: от −10 (левые) до +10 (правые). Общество: от −10 (либертарианство) до +10 (авторитаризм).' },
+        box: { pcTitle: 'Политический компас', pcAuth: 'Авторитаризм', pcLib: 'Либертарианство', pcLeft: 'Левые', pcRight: 'Правые', pcEco: 'Экономика (левые/правые)', pcSoc: 'Общество (либертарианство/авторитаризм)' } }
+};
+for (const l of LANGS) { Object.assign(I18N[l].ui, PC_I18N[l].ui); Object.assign(I18N[l].box, PC_I18N[l].box); }
+
+/* notas (opcional, rodapé da caixa = parâmetro footnotes da Wikipedia), braço paramilitar e grupos de exemplos */
+const EXTRA_I18N = {
+  pt: { ui: { cNotes: 'Notas', notesOn: 'Mostrar notas no rodapé da caixa (opcional)', notesPh: 'Uma nota por linha. Aceita [[links]] e formatação.', presetFict: 'Partidos fictícios', presetReal: 'Partidos reais (dados da Wikipedia)' },
+        box: { notes: 'Notas' }, wings: ['Ala paramilitar', 'Braço armado'] },
+  en: { ui: { cNotes: 'Notes', notesOn: 'Show notes at the bottom of the box (optional)', notesPh: 'One note per line. Supports [[links]] and formatting.', presetFict: 'Fictional parties', presetReal: 'Real parties (Wikipedia data)' },
+        box: { notes: 'Notes' }, wings: ['Paramilitary wing', 'Armed wing'] },
+  es: { ui: { cNotes: 'Notas', notesOn: 'Mostrar notas al pie de la ficha (opcional)', notesPh: 'Una nota por línea. Admite [[enlaces]] y formato.', presetFict: 'Partidos ficticios', presetReal: 'Partidos reales (datos de Wikipedia)' },
+        box: { notes: 'Notas' }, wings: ['Ala paramilitar', 'Brazo armado'] },
+  fr: { ui: { cNotes: 'Notes', notesOn: 'Afficher des notes en bas de l’infobox (facultatif)', notesPh: 'Une note par ligne. Accepte les [[liens]] et la mise en forme.', presetFict: 'Partis fictifs', presetReal: 'Partis réels (données de Wikipédia)' },
+        box: { notes: 'Notes' }, wings: ['Branche paramilitaire', 'Branche armée'] },
+  ru: { ui: { cNotes: 'Примечания', notesOn: 'Показывать примечания внизу карточки (необязательно)', notesPh: 'Одно примечание на строку. Поддерживаются [[ссылки]] и разметка.', presetFict: 'Вымышленные партии', presetReal: 'Реальные партии (данные Википедии)' },
+        box: { notes: 'Примечания' }, wings: ['Военизированное крыло', 'Вооружённое крыло'] }
+};
+for (const l of LANGS) { Object.assign(I18N[l].ui, EXTRA_I18N[l].ui); Object.assign(I18N[l].box, EXTRA_I18N[l].box); I18N[l].box.wingSug.push(...EXTRA_I18N[l].wings); }
+
+/* Desenha o compasso: quadrado 20×20 (−10…+10 nos dois eixos), quadrantes nas cores clássicas
+   (vermelho autoritário-esquerda, azul autoritário-direita, verde libertário-esquerda, roxo libertário-direita).
+   x = econômico (esquerda → direita), y = social (libertário embaixo → autoritário em cima). */
+const PC = { a: 26, s: 188, vb: 240 };   /* margem, lado do quadrado, viewBox */
+const clampPC = v => Math.max(-10, Math.min(10, Math.round((+v || 0) * 4) / 4));
+function compassSVG(x, y, dot, L) {
+  const { a, s, vb } = PC, c = s / 20, m = a + s / 2, fs = 11;
+  const X = a + (clampPC(x) + 10) * c, Y = a + (10 - clampPC(y)) * c;
+  const tx = v => String(v).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  let g = '';
+  for (let i = 1; i < 20; i++) if (i !== 10) { const p = (a + i * c).toFixed(2); g += `M${p} ${a}V${a + s}M${a} ${p}H${a + s}`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${vb}" height="${vb}">`
+    + `<rect x="${a}" y="${a}" width="${s / 2}" height="${s / 2}" fill="#ff7575"/><rect x="${m}" y="${a}" width="${s / 2}" height="${s / 2}" fill="#42aaff"/>`
+    + `<rect x="${a}" y="${m}" width="${s / 2}" height="${s / 2}" fill="#9aed97"/><rect x="${m}" y="${m}" width="${s / 2}" height="${s / 2}" fill="#c09aec"/>`
+    + `<path d="${g}" stroke="#a2a9b1" stroke-width="0.8" fill="none"/>`
+    + `<rect x="${a}" y="${a}" width="${s}" height="${s}" fill="none" stroke="#a2a9b1" stroke-width="1"/>`
+    + `<path d="M${m} ${a}V${a + s}M${a} ${m}H${a + s}" stroke="#202122" stroke-width="1.6"/>`
+    + `<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Lato,Helvetica,Arial,sans-serif" font-size="${fs}" font-weight="bold" fill="#54595d" text-anchor="middle">`
+    + `<text x="${m}" y="${a - 8}">${tx(L.pcAuth)}</text><text x="${m}" y="${a + s + 17}">${tx(L.pcLib)}</text>`
+    + `<text transform="translate(${a - 8} ${m}) rotate(-90)">${tx(L.pcLeft)}</text><text transform="translate(${a + s + 8} ${m}) rotate(90)">${tx(L.pcRight)}</text></g>`
+    + `<circle cx="${X.toFixed(2)}" cy="${Y.toFixed(2)}" r="7" fill="#ffffff"/><circle cx="${X.toFixed(2)}" cy="${Y.toFixed(2)}" r="5.2" fill="${dot}" stroke="#202122" stroke-width="1.4"/></svg>`;
+}
+const pcNum = v => { const n = clampPC(v); return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString(S.boxLang === 'pt' ? 'pt-BR' : S.boxLang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+const pcDot = () => hasPartyColor() ? headColor() : '#202122';
 const ui = { lang: 'pt', view: 'article', zoom: false, m: 'ed', open: { basic: true, images: true, colors: true }, imgTarget: null };
 const t = k => (I18N[ui.lang].ui[k] ?? I18N.pt.ui[k] ?? k);
 const B = () => I18N[S.boxLang] ? I18N[S.boxLang].box : I18N.pt.box;
@@ -313,16 +368,21 @@ const BOX_CSS = `
 .infobox.pbx .ib-bar .ib-num{position:absolute;left:0;right:0;top:0;text-align:center;line-height:1.5em;color:#202122}
 .infobox.pbx .ib-spec{position:relative;height:.7em;margin:.35em .2em .25em;border:1px solid #a2a9b1;background:linear-gradient(90deg,#b5001b 0%,#e8707a 22%,#f2f2f2 50%,#6f8fd8 78%,#0b2f8f 100%)}
 .infobox.pbx .ib-spec .ib-mark{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-2px;background:#202122;border:1px solid #fff}
-.infobox.pbx .ib-el{border-collapse:collapse;width:100%;font-size:92%;line-height:1.35em;background:#fff}
-.infobox.pbx .ib-el th,.infobox.pbx .ib-el td{border:1px solid #a2a9b1;padding:.15em .3em;text-align:center;vertical-align:middle}
+.infobox.pbx .ib-el{border-collapse:collapse;width:100%;font-size:80%;line-height:1.3em;background:#fff}
+.infobox.pbx .ib-el th,.infobox.pbx .ib-el td{border:1px solid #a2a9b1;padding:.1em .15em;text-align:center;vertical-align:middle}
 .infobox.pbx .ib-el th{background-color:#eaecf0}
 .infobox.pbx .ib-empty{color:#72777d}
+.infobox.pbx .ib-notes{border-top:1px solid #a2a9b1;font-size:90%;line-height:1.4em;padding-top:.35em}
+.infobox.pbx .ib-notes-h{font-weight:bold}
+.infobox.pbx .ib-notes ol{margin:.1em 0 0 1.6em;padding:0}
+.infobox.pbx .ib-notes li{margin:0 0 .1em}
+.infobox.pbx .ib-pc{width:240px;max-width:100%;height:auto}
 `;
 
 /* ---------- 4. estado ---------- */
 const SECTIONS = ['abbr', 'leaders', 'dates', 'history', 'org', 'wings', 'ideology', 'affil', 'colors', 'motto', 'seats', 'symbols', 'custom', 'elections', 'web', 'country'];
 const HEAD_DEFAULT = { seats: true, symbols: true, elections: true, web: true };
-const SEC_CARD = { abbr: 'basic', leaders: 'leaders', dates: 'basic', history: 'hist', org: 'org', wings: 'wings', ideology: 'ideo', affil: 'affil', colors: 'colors', motto: 'basic', seats: 'seats', symbols: 'images', custom: 'custom', elections: 'el', web: 'basic', country: 'basic', title: 'basic', logo: 'images' };
+const SEC_CARD = { notes: 'notes', abbr: 'basic', leaders: 'leaders', dates: 'basic', history: 'hist', org: 'org', wings: 'wings', ideology: 'ideo', affil: 'affil', colors: 'colors', motto: 'basic', seats: 'seats', symbols: 'images', custom: 'custom', elections: 'el', web: 'basic', country: 'basic', title: 'basic', logo: 'images' };
 
 function blank(lang = ui.lang) {
   return {
@@ -330,10 +390,11 @@ function blank(lang = ui.lang) {
     name: '', native: '', abbr: '', country: '', slogan: '', anthem: '', founded: '', dissolved: '', website: '',
     logo: { src: '', w: 200, full: false, cap: '' }, flag: { src: '', w: 160, full: false, cap: '' }, symbol: { src: '', w: 110, full: false, cap: '' },
     colors: [], leaders: [], hist: [], ideo: [],
-    pos: { text: '', spec: false, val: 0, axes: false, social: '', fiscal: '' },
+    pos: { text: '', spec: false, val: 0, axes: false, social: '', fiscal: '', compass: false, cx: 0, cy: 0, ccap: true },
     affil: [], wings: [],
     org: { hq: '', news: '', think: '', members: '', year: '', religion: '' },
     seatsHead: '', seats: [], custom: [],
+    notes: { on: false, text: '' },
     el: { on: false, title: '', cols: [...(I18N[lang] || I18N.pt).box.elCols], rows: [] },
     look: { w: 22, fs: 'n', hs: 'fill', hc: '', tc: 'auto', empty: false, ff: 'wiki' },
     order: SECTIONS.map(id => ({ id, on: true, head: !!HEAD_DEFAULT[id] }))
@@ -345,7 +406,7 @@ function normalize(o) {
   const b = blank(o && I18N[o.boxLang] ? o.boxLang : ui.lang);
   if (!o || typeof o !== 'object') return b;
   const out = Object.assign(b, o);
-  for (const k of ['logo', 'flag', 'symbol', 'pos', 'org', 'el', 'look']) out[k] = Object.assign(blank(out.boxLang)[k], o[k] || {});
+  for (const k of ['logo', 'flag', 'symbol', 'pos', 'org', 'el', 'look', 'notes']) out[k] = Object.assign(blank(out.boxLang)[k], o[k] || {});
   for (const k of ['colors', 'leaders', 'hist', 'ideo', 'affil', 'wings', 'seats', 'custom']) out[k] = Array.isArray(o[k]) ? o[k].map(x => Object.assign({ id: uid() }, x)) : [];
   if (!Array.isArray(out.el.cols) || !out.el.cols.length) out.el.cols = [...B0(out).elCols];
   if (!Array.isArray(out.el.rows)) out.el.rows = [];
@@ -360,6 +421,12 @@ const B0 = s => (I18N[s.boxLang] || I18N.pt).box;
 
 /* ---------- exemplos fictícios (com logos SVG originais) ---------- */
 const L3 = o => o[ui.lang] ?? o.pt;
+const L5 = (pt, en, es, fr, ru) => L3({ pt, en, es, fr, ru });
+/* números e ordinais no formato do idioma (usados nas tabelas eleitorais dos exemplos) */
+const LOC = () => (ui.lang === 'pt' ? 'pt-BR' : ui.lang);
+const fN = n => n.toLocaleString(LOC());
+const fP = x => x.toLocaleString(LOC(), { minimumFractionDigits: Math.max(1, (String(x).split('.')[1] || '').length), maximumFractionDigits: 2 });
+const ORD = n => ({ pt: n + 'º', es: n + 'º', en: n + (['th', 'st', 'nd', 'rd'][n] || 'th'), fr: n === 1 ? '1er' : n + 'e', ru: n + '-е' })[ui.lang] || n + 'º';
 const LOGOS = {
   aurora: svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130"><g stroke="#e4572e" stroke-width="8" stroke-linecap="round"><line x1="110" y1="8" x2="110" y2="30"/><line x1="52" y1="30" x2="66" y2="46"/><line x1="168" y1="30" x2="154" y2="46"/><line x1="22" y1="74" x2="42" y2="78"/><line x1="198" y1="74" x2="178" y2="78"/></g><path d="M50 92a60 60 0 0 1 120 0z" fill="#e4572e"/><rect x="18" y="96" width="184" height="6" fill="#7a1f0b"/><text x="110" y="126" font-family="Georgia,serif" font-size="25" font-weight="700" text-anchor="middle" fill="#7a1f0b" letter-spacing="3">AURORA</text></svg>`),
   liberal: svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><circle cx="100" cy="62" r="56" fill="#1f4e9e"/><polygon points="100,22 111,52 143,52 117,71 127,102 100,83 73,102 83,71 57,52 89,52" fill="#fff"/><path d="M44 62a56 56 0 0 0 112 0" fill="none" stroke="#f2c230" stroke-width="7"/><text x="100" y="144" font-family="Helvetica,Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#1f4e9e" letter-spacing="6">ULC</text></svg>`),
@@ -392,7 +459,7 @@ const PRESETS = {
     leaders: [[L3({ pt: 'Líder', en: 'Leader', es: 'Líder', fr: 'Chef', ru: 'Лидер' }), '[[Anneke de Vries]]'], [L3({ pt: 'Vice-líder', en: 'Deputy Leader', es: 'Vicelíder', fr: 'Chef adjoint', ru: 'Заместитель лидера' }), '[[Pieter Smit]]'], [L3({ pt: 'Presidente', en: 'Chairperson', es: 'Presidente', fr: 'Président', ru: 'Председатель' }), '[[Johan Kruger]]']].map(([t, n]) => ({ id: uid(), t, n })),
     hist: [{ id: uid(), k: 'pred', v: '[[Partido Nacional Liberal|Partido Nacional Liberal (1901–1946)]]' }],
     ideo: [L3({ pt: '[[Liberal-conservadorismo]]', en: '[[Liberal conservatism]]', es: '[[Liberalismo conservador]]', fr: '[[Libéral-conservatisme]]', ru: '[[Либеральный консерватизм]]' }), L3({ pt: '[[Liberalismo econômico]]', en: '[[Economic liberalism]]', es: '[[Liberalismo económico]]', fr: '[[Libéralisme économique]]', ru: '[[Экономический либерализм]]' }), L3({ pt: '[[Democracia cristã]]', en: '[[Christian democracy]]', es: '[[Democracia cristiana]]', fr: '[[Démocratie chrétienne]]', ru: '[[Христианская демократия]]' })].map(v => ({ id: uid(), v })),
-    pos: { text: L3({ pt: '[[Centro-direita]]', en: '[[Centre-right politics|Centre-right]]', es: '[[Centroderecha]]', fr: '[[Centre droit]]', ru: '[[Правоцентризм]]' }), spec: false, val: 1, axes: true, social: L3({ pt: 'Conservadora', en: 'Conservative', es: 'Conservadora', fr: 'Conservatrice', ru: 'Консервативная' }), fiscal: L3({ pt: 'Liberal', en: 'Liberal', es: 'Liberal', fr: 'Libérale', ru: 'Либеральная' }) },
+    pos: { text: L3({ pt: '[[Centro-direita]]', en: '[[Centre-right politics|Centre-right]]', es: '[[Centroderecha]]', fr: '[[Centre droit]]', ru: '[[Правоцентризм]]' }), spec: false, val: 1, axes: true, social: L3({ pt: 'Conservadora', en: 'Conservative', es: 'Conservadora', fr: 'Conservatrice', ru: 'Консервативная' }), fiscal: L3({ pt: 'Liberal', en: 'Liberal', es: 'Liberal', fr: 'Libérale', ru: 'Либеральная' }), compass: true, cx: 4.5, cy: 2.5, ccap: true },
     affil: [[L3({ pt: 'Afiliação europeia', en: 'European affiliation', es: 'Afiliación europea', fr: 'Affiliation européenne', ru: 'Европейская партия' }), '[[Partido Popular Continental]]'], [L3({ pt: 'Afiliação internacional', en: 'International affiliation', es: 'Afiliación internacional', fr: 'Affiliation internationale', ru: 'Международное объединение' }), '[[União Democrática Internacional]]']].map(([t, n]) => ({ id: uid(), t, n })),
     wings: [[L3({ pt: 'Ala jovem', en: 'Youth wing', es: 'Organización juvenil', fr: 'Mouvement de jeunesse', ru: 'Молодёжное крыло' }), '[[Jovens Liberais]]']].map(([t, n]) => ({ id: uid(), t, n })),
     org: { hq: '[[Hofstad]]', news: '', think: '[[Fundação Van Leeuwen]]', members: '96 200', year: '2023', religion: '' },
@@ -407,15 +474,230 @@ const PRESETS = {
     leaders: [[L3({ pt: 'Co-porta-vozes', en: 'Co-spokespeople', es: 'Coportavoces', fr: 'Coporte-parole', ru: 'Сопредседатели' }), '[[Lena Østergaard]]<br />[[Tomás Ilić]]']].map(([t, n]) => ({ id: uid(), t, n })),
     hist: [{ id: uid(), k: 'split', v: '[[Partido Socialista de Isárnia]]' }],
     ideo: [L3({ pt: '[[Política verde]]', en: '[[Green politics]]', es: '[[Política verde]]', fr: '[[Écologie politique]]', ru: '[[Зелёная политика]]' }), L3({ pt: '[[Ecologismo]]', en: '[[Environmentalism]]', es: '[[Ecologismo]]', fr: '[[Environnementalisme]]', ru: '[[Энвайронментализм]]' }), L3({ pt: '[[Federalismo]]', en: '[[Federalism]]', es: '[[Federalismo]]', fr: '[[Fédéralisme]]', ru: '[[Федерализм]]' })].map(v => ({ id: uid(), v })),
-    pos: { text: L3({ pt: '[[Centro-esquerda]] a [[esquerda]]', en: '[[Centre-left]] to [[left-wing]]', es: '[[Centroizquierda]] a [[izquierda]]', fr: '[[Centre gauche]] à [[gauche]]', ru: 'От [[левоцентризм]]а до [[Левые|левых]]' }), spec: true, val: -1.5, axes: false, social: '', fiscal: '' },
+    pos: { text: L3({ pt: '[[Centro-esquerda]] a [[esquerda]]', en: '[[Centre-left]] to [[left-wing]]', es: '[[Centroizquierda]] a [[izquierda]]', fr: '[[Centre gauche]] à [[gauche]]', ru: 'От [[левоцентризм]]а до [[Левые|левых]]' }), spec: true, val: -1.5, axes: false, social: '', fiscal: '', compass: true, cx: -4, cy: -4.5, ccap: true },
     affil: [[L3({ pt: 'Afiliação internacional', en: 'International affiliation', es: 'Afiliación internacional', fr: 'Affiliation internationale', ru: 'Международное объединение' }), '[[Verdes Globais]]']].map(([t, n]) => ({ id: uid(), t, n })),
     wings: [[L3({ pt: 'Ala jovem', en: 'Youth wing', es: 'Organización juvenil', fr: 'Mouvement de jeunesse', ru: 'Молодёжное крыло' }), '[[Jovens Verdes]]']].map(([t, n]) => ({ id: uid(), t, n })),
     org: { hq: '[[Velmora]]', news: '', think: '', members: '31 450', year: '2025', religion: '' },
     seats: [[L3({ pt: 'Assembleia Federal', en: 'Federal Assembly', es: 'Asamblea Federal', fr: 'Assemblée fédérale', ru: 'Федеральное собрание' }), 17, 200], [L3({ pt: 'Conselho dos Cantões', en: 'Council of Cantons', es: 'Consejo de Cantones', fr: 'Conseil des cantons', ru: 'Совет кантонов' }), 3, 46]].map(([t, s, n]) => ({ id: uid(), t, s, n })),
     custom: [{ id: uid(), k: 'row', t: L3({ pt: 'Mascote', en: 'Mascot', es: 'Mascota', fr: 'Mascotte', ru: 'Талисман' }), v: L3({ pt: 'Ouriço', en: 'Hedgehog', es: 'Erizo', fr: 'Hérisson', ru: 'Ёж' }) }]
+  }),
+  /* ---- partidos reais: dados das infoboxes da Wikipedia em inglês (dez. 2026).
+         As posições no compasso político são estimativas editoriais, não vêm da Wikipedia. ---- */
+  cpsu: () => Object.assign(blank(), {
+    name: L5('Partido Comunista da União Soviética', 'Communist Party of the Soviet Union', 'Partido Comunista de la Unión Soviética', 'Parti communiste de l’Union soviétique', 'Коммунистическая партия Советского Союза'),
+    native: 'Коммунистическая партия Советского Союза', abbr: L5('PCUS', 'CPSU', 'PCUS', 'PCUS', 'КПСС'),
+    country: L5('[[União Soviética]]', '[[Soviet Union]]', '[[Unión Soviética]]', '[[Union soviétique]]', '[[Союз Советских Социалистических Республик|СССР]]'),
+    slogan: L5('"Proletários de todos os países, uni-vos!"', '"Workers of the world, unite!"', '"¡Proletarios de todos los países, uníos!"', '« Prolétaires de tous les pays, unissez-vous ! »', '«Пролетарии всех стран, соединяйтесь!»'),
+    anthem: L5('"[[A Internacional]]"', '"[[The Internationale]]"', '"[[La Internacional]]"', '« [[L’Internationale]] »', '«[[Интернационал (гимн)|Интернационал]]»'),
+    founded: L5('janeiro de 1912', 'January 1912', 'enero de 1912', 'janvier 1912', 'январь 1912 года'),
+    dissolved: L5('6 de novembro de 1991', '6 November 1991', '6 de noviembre de 1991', '6 novembre 1991', '6 ноября 1991 года'),
+    colors: [{ id: uid(), hex: '#cc0000', name: L5('Vermelho', 'Red', 'Rojo', 'Rouge', 'Красный'), kind: 'o' }],
+    leaders: [
+      [L5('Fundador', 'Founder', 'Fundador', 'Fondateur', 'Основатель'), L5('[[Vladimir Lenin]]', '[[Vladimir Lenin]]', '[[Vladímir Lenin]]', '[[Lénine]]', '[[Владимир Ленин]]')],
+      [L5('Primeiro secretário-geral', 'First General Secretary', 'Primer secretario general', 'Premier secrétaire général', 'Первый генеральный секретарь'), L5('[[Josef Stalin]]', '[[Joseph Stalin]]', '[[Iósif Stalin]]', '[[Joseph Staline]]', '[[Иосиф Сталин]]')],
+      [L5('Último secretário-geral', 'Last General Secretary', 'Último secretario general', 'Dernier secrétaire général', 'Последний генеральный секретарь'), L5('[[Mikhail Gorbachev]]', '[[Mikhail Gorbachev]]', '[[Mijaíl Gorbachov]]', '[[Mikhaïl Gorbatchev]]', '[[Михаил Горбачёв]]')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    hist: [
+      { id: uid(), k: 'split', v: L5('[[Partido Operário Social-Democrata Russo]]', '[[Russian Social Democratic Labour Party]]', '[[Partido Obrero Socialdemócrata de Rusia]]', '[[Parti ouvrier social-démocrate de Russie]]', '[[Российская социал-демократическая рабочая партия|РСДРП]]') },
+      { id: uid(), k: 'succ', v: L5('[[UPC–PCUS]] (de facto)', '[[UCP–CPSU]] (de facto)', '[[UPC-PCUS]] (de facto)', '[[UPC-PCUS]] (de facto)', '[[СКП-КПСС]] (де-факто)') }
+    ],
+    ideo: [L5('[[Comunismo]]', '[[Communism]]', '[[Comunismo]]', '[[Communisme]]', '[[Коммунизм]]'), L5('[[Marxismo-leninismo]]', '[[Marxism–Leninism]]', '[[Marxismo-leninismo]]', '[[Marxisme-léninisme]]', '[[Марксизм-ленинизм]]')].map(v => ({ id: uid(), v })),
+    pos: { text: L5('[[Extrema-esquerda]]', '[[Far-left politics|Far-left]]', '[[Extrema izquierda]]', '[[Extrême gauche]]', '[[Ультралевые]]'), spec: true, val: -3, axes: false, social: '', fiscal: '', compass: true, cx: -9, cy: 8.5, ccap: true },
+    affil: [
+      [L5('Aliança política', 'Political alliance', 'Alianza política', 'Alliance politique', 'Политический альянс'), L5('[[Bloco de Comunistas e Sem-Partido]] (1936–1991)', '[[Bloc of Communists and Non-Party Members]] (1936–1991)', '[[Bloque de Comunistas y Sin Partido]] (1936–1991)', '[[Bloc des communistes et des sans-parti]] (1936–1991)', '[[Блок коммунистов и беспартийных]] (1936–1991)')],
+      [L5('Afiliação internacional', 'International affiliation', 'Afiliación internacional', 'Affiliation internationale', 'Международное объединение'), L5('[[Segunda Internacional]] (1912–1914)\n[[Comintern]] (1919–1943)\n[[Cominform]] (1947–1956)', '[[Second International]] (1912–1914)\n[[Comintern]] (1919–1943)\n[[Cominform]] (1947–1956)', '[[Segunda Internacional]] (1912–1914)\n[[Komintern]] (1919–1943)\n[[Kominform]] (1947–1956)', '[[Deuxième Internationale]] (1912–1914)\n[[Komintern]] (1919–1943)\n[[Kominform]] (1947–1956)', '[[Второй интернационал]] (1912–1914)\n[[Коминтерн]] (1919–1943)\n[[Коминформ]] (1947–1956)')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    wings: [[L5('Ala jovem', 'Youth wing', 'Organización juvenil', 'Mouvement de jeunesse', 'Молодёжное крыло'), L5('[[Komsomol]]', '[[Komsomol]]', '[[Komsomol]]', '[[Komsomol]]', '[[ВЛКСМ|Комсомол]]')]].map(([t, n]) => ({ id: uid(), t, n })),
+    org: { hq: L5('Praça Staraya, 4\n[[Moscou]]', '4 Staraya Square\n[[Moscow]]', 'Plaza Stáraya, 4\n[[Moscú]]', '4, place Staraïa\n[[Moscou]]', 'Старая площадь, 4\n[[Москва]]'), news: L5("''[[Pravda]]''", "''[[Pravda]]''", "''[[Pravda]]''", "''[[Pravda]]''", "«[[Правда (газета)|Правда]]»"), think: '', members: L5('c. 19,4 milhões', 'c. 19.4 million', 'c. 19,4 millones', 'env. 19,4 millions', 'ок. 19,4 млн'), year: L5('1989, estimativa', '1989 est.', '1989, estimación', 'est. 1989', '1989, оценка'), religion: '' },
+    notes: { on: true, text: L5(
+      'Nome oficial até 1952: Partido Comunista de Toda a União (bolcheviques).\nBanido na Rússia em 6 de novembro de 1991.',
+      'Official name until 1952: All-Union Communist Party (Bolsheviks).\nBanned in Russia on 6 November 1991.',
+      'Nombre oficial hasta 1952: Partido Comunista de Toda la Unión (bolchevique).\nProhibido en Rusia el 6 de noviembre de 1991.',
+      'Nom officiel jusqu’en 1952 : Parti communiste pansoviétique (bolchevik).\nInterdit en Russie le 6 novembre 1991.',
+      'Официальное название до 1952 года: Всесоюзная коммунистическая партия (большевиков).\nЗапрещена в России 6 ноября 1991 года.') }
+  }),
+  pnf: () => Object.assign(blank(), {
+    name: L5('Partido Nacional Fascista', 'National Fascist Party', 'Partido Nacional Fascista', 'Parti national fasciste', 'Национальная фашистская партия'),
+    native: 'Partito Nazionale Fascista', abbr: 'PNF',
+    country: L5('[[Reino de Itália]]', '[[Kingdom of Italy]]', '[[Reino de Italia]]', '[[Royaume d’Italie]]', '[[Королевство Италия]]'),
+    anthem: L5('"[[Giovinezza]]" (Juventude)', '"[[Giovinezza]]" (Youth)', '"[[Giovinezza]]" (Juventud)', '« [[Giovinezza]] » (Jeunesse)', '«[[Джовинецца]]» (Молодость)'),
+    founded: L5('9 de novembro de 1921', '9 November 1921', '9 de noviembre de 1921', '9 novembre 1921', '9 ноября 1921 года'),
+    dissolved: L5('27 de julho de 1943', '27 July 1943', '27 de julio de 1943', '27 juillet 1943', '27 июля 1943 года'),
+    colors: [{ id: uid(), hex: '#000000', name: L5('Preto', 'Black', 'Negro', 'Noir', 'Чёрный'), kind: 'o' }],
+    leaders: [
+      [L5('Líder', 'Leader', 'Líder', 'Chef', 'Лидер'), L5('[[Benito Mussolini]]', '[[Benito Mussolini]]', '[[Benito Mussolini]]', '[[Benito Mussolini]]', '[[Бенито Муссолини]]')],
+      [L5('Órgão dirigente', 'Governing body', 'Órgano de gobierno', 'Organe dirigeant', 'Руководящий орган'), L5('[[Grande Conselho do Fascismo]]', '[[Grand Council of Fascism]]', '[[Gran Consejo del Fascismo]]', '[[Grand Conseil du fascisme]]', '[[Большой фашистский совет]]')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    hist: [
+      { id: uid(), k: 'pred', v: '[[Fasci Italiani di Combattimento]]' },
+      { id: uid(), k: 'succ', v: L5('[[Partido Republicano Fascista]]', '[[Republican Fascist Party]]', '[[Partido Fascista Republicano]]', '[[Parti fasciste républicain]]', '[[Республиканская фашистская партия]]') }
+    ],
+    ideo: [L5('[[Fascismo italiano]]', '[[Italian fascism]]', '[[Fascismo italiano]]', '[[Fascisme italien]]', '[[Итальянский фашизм]]')].map(v => ({ id: uid(), v })),
+    pos: { text: L5('[[Extrema-direita]]', '[[Far-right politics|Far-right]]', '[[Extrema derecha]]', '[[Extrême droite]]', '[[Ультраправые]]'), spec: true, val: 3, axes: false, social: '', fiscal: '', compass: true, cx: 4, cy: 9.5, ccap: true },
+    affil: [[L5('Afiliação nacional', 'National affiliation', 'Afiliación nacional', 'Affiliation nationale', 'Национальное объединение'), L5('[[Blocos Nacionais]] (1921)\n[[Lista Nacional]] (1924)', '[[National Blocs]] (1921)\n[[National List]] (1924)', '[[Bloques Nacionales]] (1921)\n[[Lista Nacional]] (1924)', '[[Blocs nationaux]] (1921)\n[[Liste nationale]] (1924)', '[[Национальные блоки]] (1921)\n[[Национальный список]] (1924)')]].map(([t, n]) => ({ id: uid(), t, n })),
+    wings: [[L5('Ala paramilitar', 'Paramilitary wing', 'Ala paramilitar', 'Branche paramilitaire', 'Военизированное крыло'), L5('[[Squadrismo|Esquadras de ação]]\n[[Camisas negras]]', '[[Squadrismo|Action squads]]\n[[Blackshirts]]', '[[Squadrismo|Escuadras de acción]]\n[[Camisas negras]]', '[[Squadrisme|Squadre d’azione]]\n[[Chemises noires]]', '[[Сквадризм|Штурмовые отряды]]\n[[Чернорубашечники]]')]].map(([t, n]) => ({ id: uid(), t, n })),
+    org: { hq: L5('[[Palazzo Braschi]], [[Roma]]', '[[Palazzo Braschi]], [[Rome]]', '[[Palazzo Braschi]], [[Roma]]', '[[Palais Braschi]], [[Rome]]', '[[Палаццо Браски]], [[Рим]]'), news: "''[[Il Popolo d'Italia]]''", think: '', members: L5('c. 800 000', 'c. 800,000', 'c. 800 000', 'env. 800 000', 'ок. 800 000'), year: L5('1923, estimativa', '1923 est.', '1923, estimación', 'est. 1923', '1923, оценка'), religion: '' },
+    seatsHead: '', seats: [[L5('Câmara dos Deputados (1934)', 'Chamber of Deputies (1934)', 'Cámara de Diputados (1934)', 'Chambre des députés (1934)', 'Палата депутатов (1934)'), 400, 400]].map(([t, s, n]) => ({ id: uid(), t, s, n })),
+    el: { on: true, title: L5('Câmara dos Deputados', 'Chamber of Deputies', 'Cámara de Diputados', 'Chambre des députés', 'Палата депутатов'), cols: [...I18N[ui.lang].box.elCols], rows: [
+      ['1924', fN(4653488), fP(64.9), '375/535', '▲375', ORD(1)],
+      ['1929', fN(8517838), fP(98.4), '400/400', '▲25', ORD(1)],
+      ['1934', fN(10043875), fP(99.8), '400/400', '0', ORD(1)]] },
+    notes: { on: true, text: L5(
+      'Em 1924 o partido concorreu na Lista Nacional.\nAs eleições de 1929 e 1934 foram plebiscitos de lista única.',
+      'In 1924 the party ran as part of the National List.\nThe 1929 and 1934 elections were single-list plebiscites.',
+      'En 1924 el partido se presentó dentro de la Lista Nacional.\nLas elecciones de 1929 y 1934 fueron plebiscitos de lista única.',
+      'En 1924, le parti s’est présenté au sein de la Liste nationale.\nLes élections de 1929 et 1934 furent des plébiscites à liste unique.',
+      'В 1924 году партия шла в составе Национального списка.\nВыборы 1929 и 1934 годов были плебисцитами с единым списком.') }
+  }),
+  pap: () => Object.assign(blank(), {
+    name: L5('Partido de Ação Popular', "People's Action Party", 'Partido de Acción Popular', 'Parti d’action populaire', 'Партия народного действия'),
+    native: 'Parti Tindakan Rakyat<br />人民行动党<br />மக்கள் செயல் கட்சி', abbr: L5('PAP', 'PAP', 'PAP', 'PAP', 'ПНД'),
+    country: L5('[[Singapura]]', '[[Singapore]]', '[[Singapur]]', '[[Singapour]]', '[[Сингапур]]'),
+    slogan: '"Changed World, Fresh Team, New Resolve – Securing a Brighter Future for You"',
+    founded: L5('21 de novembro de 1954', '21 November 1954', '21 de noviembre de 1954', '21 novembre 1954', '21 ноября 1954 года'),
+    colors: [{ id: uid(), hex: '#ffffff', name: L5('Branco', 'White', 'Blanco', 'Blanc', 'Белый'), kind: 'o' }, { id: uid(), hex: '#0a4da2', name: L5('Azul', 'Blue', 'Azul', 'Bleu', 'Синий'), kind: 'o' }],
+    leaders: [
+      [L5('Presidente', 'Chairman', 'Presidente', 'Président', 'Председатель'), L5('[[Desmond Lee]]', '[[Desmond Lee]]', '[[Desmond Lee]]', '[[Desmond Lee]]', '[[Десмонд Ли]]')],
+      [L5('Vice-presidente', 'Vice-Chairman', 'Vicepresidente', 'Vice-président', 'Заместитель председателя'), L5('[[Masagos Zulkifli]]', '[[Masagos Zulkifli]]', '[[Masagos Zulkifli]]', '[[Masagos Zulkifli]]', '[[Масагос Зулкифли]]')],
+      [L5('Secretário-geral', 'Secretary-General', 'Secretario general', 'Secrétaire général', 'Генеральный секретарь'), L5('[[Lawrence Wong]]', '[[Lawrence Wong]]', '[[Lawrence Wong]]', '[[Lawrence Wong]]', '[[Лоуренс Вонг]]')],
+      [L5('Secretário-geral adjunto', 'Assistant Secretary-General', 'Secretario general adjunto', 'Secrétaire général adjoint', 'Заместитель генерального секретаря'), L5('[[Chan Chun Sing]]', '[[Chan Chun Sing]]', '[[Chan Chun Sing]]', '[[Chan Chun Sing]]', '[[Чань Чунь Син]]')],
+      [L5('Fundadores', 'Founders', 'Fundadores', 'Fondateurs', 'Основатели'), L5('[[Lee Kuan Yew]]\n[[Goh Keng Swee]]\n[[Toh Chin Chye]]\n[[S. Rajaratnam]]\ne outros', '[[Lee Kuan Yew]]\n[[Goh Keng Swee]]\n[[Toh Chin Chye]]\n[[S. Rajaratnam]]\nand others', '[[Lee Kuan Yew]]\n[[Goh Keng Swee]]\n[[Toh Chin Chye]]\n[[S. Rajaratnam]]\ny otros', '[[Lee Kuan Yew]]\n[[Goh Keng Swee]]\n[[Toh Chin Chye]]\n[[S. Rajaratnam]]\net d’autres', '[[Ли Куан Ю]]\n[[Го Кенг Сви]]\n[[То Чин Чай]]\n[[Синнатамби Раджаратнам|С. Раджаратнам]]\nи другие')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    hist: [{ id: uid(), k: 'pred', v: L5('[[Fórum Malaio]]', '[[Malayan Forum]]', '[[Foro Malayo]]', '[[Forum malais]]', '[[Малайский форум]]') }],
+    ideo: [
+      L5('[[Conservadorismo]] pragmático', '[[Pragmatic conservatism]]', '[[Conservadurismo]] pragmático', '[[Conservatisme]] pragmatique', 'Прагматический [[консерватизм]]'),
+      L5('[[Comunitarismo]]', '[[Communitarianism]]', '[[Comunitarismo]]', '[[Communautarisme]]', '[[Коммунитаризм]]'),
+      L5('[[Liberalismo econômico]]', '[[Economic liberalism]]', '[[Liberalismo económico]]', '[[Libéralisme économique]]', '[[Экономический либерализм]]'),
+      L5('Nacionalismo singapurense', 'Singaporean nationalism', 'Nacionalismo singapurense', 'Nationalisme singapourien', 'Сингапурский национализм'),
+      L5('[[Nacionalismo cívico]]', '[[Civic nationalism]]', '[[Nacionalismo cívico]]', '[[Nationalisme civique]]', '[[Гражданский национализм]]')
+    ].map(v => ({ id: uid(), v })),
+    pos: { text: L5('[[Centro-direita]]', '[[Centre-right politics|Centre-right]]', '[[Centroderecha]]', '[[Centre droit]]', '[[Правоцентризм]]'), spec: true, val: 1, axes: false, social: '', fiscal: '', compass: true, cx: 3.5, cy: 5.5, ccap: true },
+    affil: [[L5('Afiliação internacional', 'International affiliation', 'Afiliación internacional', 'Affiliation internationale', 'Международное объединение'), L5('[[Internacional Socialista]] (1954–1976)', '[[Socialist International]] (1954–1976)', '[[Internacional Socialista]] (1954–1976)', '[[Internationale socialiste]] (1954–1976)', '[[Социалистический интернационал]] (1954–1976)')]].map(([t, n]) => ({ id: uid(), t, n })),
+    wings: [[L5('Ala jovem', 'Youth wing', 'Organización juvenil', 'Mouvement de jeunesse', 'Молодёжное крыло'), '[[Young PAP]]'], [L5('Ala feminina', "Women's wing", 'Ala femenina', 'Organisation féminine', 'Женское крыло'), "PAP Women's Wing"]].map(([t, n]) => ({ id: uid(), t, n })),
+    org: { hq: 'Block 57B New Upper Changi Road #01-1402\nSingapore 463057', news: "''Petir''", think: '', members: '', year: '', religion: '' },
+    seats: [[L5('Parlamento', 'Parliament', 'Parlamento', 'Parlement', 'Парламент'), 86, 99], [L5('Conselhos municipais', 'Town Councils', 'Consejos municipales', 'Conseils municipaux', 'Городские советы'), 17, 19]].map(([t, s, n]) => ({ id: uid(), t, s, n })),
+    custom: [{ id: uid(), k: 'row', t: L5('Órgão dirigente', 'Governing body', 'Órgano de gobierno', 'Organe dirigeant', 'Руководящий орган'), v: L5('Comitê Executivo Central', 'Central Executive Committee', 'Comité Ejecutivo Central', 'Comité exécutif central', 'Центральный исполнительный комитет') }],
+    look: { w: 22, fs: 'n', hs: 'fill', hc: '#0a4da2', tc: 'auto', empty: false, ff: 'wiki' },
+    el: { on: true, title: L5('Eleições gerais (seleção)', 'General elections (selection)', 'Elecciones generales (selección)', 'Élections générales (sélection)', 'Всеобщие выборы (выборка)'), cols: [...I18N[ui.lang].box.elCols], rows: [
+      ['1959', fN(281891), fP(54.1), '43/51', '▲40', ORD(1)],
+      ['1968', fN(65812), fP(86.7), '58/58', '▲21', ORD(1)],
+      ['1991', fN(477760), fP(61.0), '77/81', '▼3', ORD(1)],
+      ['2011', fN(1212514), fP(60.1), '81/87', '▼1', ORD(1)],
+      ['2020', fN(1527491), fP(61.2), '83/93', '=', ORD(1)],
+      ['2025', fN(1564770), fP(65.6), '87/97', '▲4', ORD(1)]] },
+    notes: { on: true, text: L5(
+      'Ideologia histórica: [[socialismo democrático]] (1954–1976) e [[anticomunismo]] (1961–1991).\nPosição até a década de 1960: [[centro-esquerda]].\nCores branca e azul são costumeiras.',
+      'Historical ideology: [[democratic socialism]] (1954–1976) and [[anti-communism]] (1961–1991).\nPosition until the 1960s: [[centre-left]].\nWhite and blue are customary colours.',
+      'Ideología histórica: [[socialismo democrático]] (1954–1976) y [[anticomunismo]] (1961–1991).\nPosición hasta la década de 1960: [[centroizquierda]].\nEl blanco y el azul son colores habituales.',
+      'Idéologie historique : [[socialisme démocratique]] (1954–1976) et [[anticommunisme]] (1961–1991).\nPositionnement jusqu’aux années 1960 : [[centre gauche]].\nLe blanc et le bleu sont des couleurs d’usage.',
+      'Историческая идеология: [[демократический социализм]] (1954–1976) и [[антикоммунизм]] (1961–1991).\nПозиция до 1960-х годов: [[левоцентризм]].\nБелый и синий — традиционные цвета.') }
+  }),
+  ldp: () => Object.assign(blank(), {
+    name: L5('Partido Liberal Democrata', 'Liberal Democratic Party', 'Partido Liberal Democrático', 'Parti libéral-démocrate', 'Либерально-демократическая партия'),
+    native: '自由民主党<br />Jiyū-Minshutō', abbr: L5('PLD / Jimintō', 'LDP / Jimintō', 'PLD / Jimintō', 'PLD / Jimintō', 'ЛДП / Дзиминто'),
+    country: L5('[[Japão]]', '[[Japan]]', '[[Japón]]', '[[Japon]]', '[[Япония]]'),
+    slogan: L5('日本列島を、強く豊かに!<br />("Tornar o arquipélago japonês forte e próspero!")', '日本列島を、強く豊かに!<br />("Make the Japanese archipelago strong and prosperous!")', '日本列島を、強く豊かに!<br />("¡Hacer fuerte y próspero el archipiélago japonés!")', '日本列島を、強く豊かに!<br />(« Rendre l’archipel japonais fort et prospère ! »)', '日本列島を、強く豊かに!<br />(«Сделать Японский архипелаг сильным и процветающим!»)'),
+    anthem: L5('"Ware-ra" (Nós)', '"Ware-ra" (We)', '"Ware-ra" (Nosotros)', '« Ware-ra » (Nous)', '«Варэра» (Мы)'),
+    founded: L5('15 de novembro de 1955', '15 November 1955', '15 de noviembre de 1955', '15 novembre 1955', '15 ноября 1955 года'),
+    website: 'jimin.jp',
+    colors: [{ id: uid(), hex: '#e60012', name: L5('Vermelho (desde 2017)', 'Red (since 2017)', 'Rojo (desde 2017)', 'Rouge (depuis 2017)', 'Красный (с 2017 года)'), kind: 'o' }, { id: uid(), hex: '#3ca324', name: L5('Verde (antes de 2017)', 'Green (before 2017)', 'Verde (antes de 2017)', 'Vert (avant 2017)', 'Зелёный (до 2017 года)'), kind: 'o' }],
+    leaders: [
+      [L5('Presidente', 'President', 'Presidenta', 'Présidente', 'Председатель'), L5('[[Sanae Takaichi]]', '[[Sanae Takaichi]]', '[[Sanae Takaichi]]', '[[Sanae Takaichi]]', '[[Санаэ Такаити]]')],
+      [L5('Vice-presidente', 'Vice President', 'Vicepresidente', 'Vice-président', 'Вице-председатель'), L5('[[Tarō Asō]]', '[[Tarō Asō]]', '[[Tarō Asō]]', '[[Tarō Asō]]', '[[Таро Асо]]')],
+      [L5('Secretário-geral', 'Secretary-General', 'Secretario general', 'Secrétaire général', 'Генеральный секретарь'), L5("[[Shun'ichi Suzuki]]", "[[Shun'ichi Suzuki]]", "[[Shun'ichi Suzuki]]", "[[Shun'ichi Suzuki]]", '[[Сюнъити Судзуки]]')],
+      [L5('Fundadores', 'Founders', 'Fundadores', 'Fondateurs', 'Основатели'), L5('[[Ichirō Hatoyama]]\n[[Taketora Ogata]]\n[[Nobusuke Kishi]]', '[[Ichirō Hatoyama]]\n[[Taketora Ogata]]\n[[Nobusuke Kishi]]', '[[Ichirō Hatoyama]]\n[[Taketora Ogata]]\n[[Nobusuke Kishi]]', '[[Ichirō Hatoyama]]\n[[Taketora Ogata]]\n[[Nobusuke Kishi]]', '[[Итиро Хатояма]]\n[[Такэтора Огата]]\n[[Нобусукэ Киси]]')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    hist: [
+      { id: uid(), k: 'merger', v: L5('[[Partido Liberal (Japão)|Partido Liberal]]', '[[Liberal Party (Japan, 1950)|Liberal Party]]', '[[Partido Liberal (Japón)|Partido Liberal]]', '[[Parti libéral (Japon)|Parti libéral]]', '[[Либеральная партия (Япония)|Либеральная партия]]') },
+      { id: uid(), k: 'merger', v: L5('[[Partido Democrático do Japão (1954)|Partido Democrático do Japão]]', '[[Japan Democratic Party]]', '[[Partido Democrático de Japón (1954)|Partido Democrático de Japón]]', '[[Parti démocrate du Japon (1954)|Parti démocrate du Japon]]', '[[Демократическая партия Японии (1954)|Демократическая партия Японии]]') }
+    ],
+    ideo: [L5('[[Conservadorismo no Japão|Conservadorismo]]', '[[Conservatism in Japan|Conservatism]]', '[[Conservadurismo en Japón|Conservadurismo]]', '[[Conservatisme au Japon|Conservatisme]]', '[[Консерватизм в Японии|Консерватизм]]'), L5('[[Nacionalismo japonês]]', '[[Japanese nationalism]]', '[[Nacionalismo japonés]]', '[[Nationalisme japonais]]', '[[Японский национализм]]')].map(v => ({ id: uid(), v })),
+    pos: { text: L5('[[Direita (política)|Direita]]', '[[Right-wing politics|Right-wing]]', '[[Derecha política|Derecha]]', '[[Droite (politique)|Droite]]', '[[Правые]]'), spec: true, val: 2, axes: false, social: '', fiscal: '', compass: true, cx: 5.5, cy: 4.5, ccap: true },
+    affil: [
+      [L5('Afiliação nacional', 'National affiliation', 'Afiliación nacional', 'Affiliation nationale', 'Национальное объединение'), L5('Coalizão PLD–JIP (2025–)', 'LDP–JIP coalition (2025–)', 'Coalición PLD–JIP (2025–)', 'Coalition PLD–JIP (2025–)', 'Коалиция ЛДП–ПИЯ (с 2025)')],
+      [L5('Afiliação internacional', 'International affiliation', 'Afiliación internacional', 'Affiliation internationale', 'Международное объединение'), L5('[[União Democrata Internacional]] (antiga)', '[[International Democrat Union]] (formerly)', '[[Unión Internacional Demócrata]] (antes)', '[[Union démocrate internationale]] (anciennement)', '[[Международный демократический союз]] (ранее)')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    wings: [[L5('Ala estudantil', 'Student wing', 'Ala estudiantil', 'Organisation étudiante', 'Студенческое крыло'), L5('Divisão Estudantil do PLD', 'LDP Students Division', 'División Estudiantil del PLD', 'Division étudiante du PLD', 'Студенческий отдел ЛДП')], [L5('Ala jovem', 'Youth wing', 'Organización juvenil', 'Mouvement de jeunesse', 'Молодёжное крыло'), L5('Divisão Jovem do PLD', 'LDP Youth Division', 'División Juvenil del PLD', 'Division jeunesse du PLD', 'Молодёжный отдел ЛДП')]].map(([t, n]) => ({ id: uid(), t, n })),
+    org: { hq: L5('1-11-23 Nagatachō, [[Chiyoda (Tóquio)|Chiyoda]]\n[[Tóquio]] 100-8910', '11–23, Nagatachō 1-chome, [[Chiyoda, Tokyo|Chiyoda]]\n[[Tokyo]] 100-8910', '1-11-23 Nagatachō, [[Chiyoda]]\n[[Tokio]] 100-8910', '1-11-23 Nagatachō, [[Chiyoda]]\n[[Tokyo]] 100-8910', 'Нагатате 1-11-23, [[Тиёда]]\n[[Токио]] 100-8910'), news: "''Jiyu Minshu''", think: '', members: fN(915574), year: '2025', religion: '' },
+    seats: [
+      [L5('Câmara dos Representantes', 'House of Representatives', 'Cámara de Representantes', 'Chambre des représentants', 'Палата представителей'), 316, 465],
+      [L5('Câmara dos Conselheiros', 'House of Councillors', 'Cámara de Consejeros', 'Chambre des conseillers', 'Палата советников'), 101, 248],
+      [L5('Assembleias das prefeituras', 'Prefectures', 'Asambleas prefecturales', 'Assemblées préfectorales', 'Собрания префектур'), 1284, 2614],
+      [L5('Municípios', 'Municipalities', 'Municipios', 'Municipalités', 'Муниципалитеты'), 2098, 28940]
+    ].map(([t, s, n]) => ({ id: uid(), t, s, n })),
+    el: { on: true, title: L5('Câmara dos Representantes', 'House of Representatives', 'Cámara de Representantes', 'Chambre des représentants', 'Палата представителей'), cols: [...I18N[ui.lang].box.elCols], rows: [
+      ['2005', fN(32518389), fP(47.8), '296/480', '▲59', ORD(1)],
+      ['2009', fN(27301982), fP(38.68), '119/480', '▼177', ORD(2)],
+      ['2012', fN(25643309), fP(43.01), '294/480', '▲175', ORD(1)],
+      ['2017', fN(26719032), fP(48.21), '284/465', '▼7', ORD(1)],
+      ['2021', fN(27626235), fP(48.08), '259/465', '▼25', ORD(1)],
+      ['2024', fN(20867762), fP(38.46), '191/465', '▼68', ORD(1)],
+      ['2026', fN(27789183), fP(49.23), '316/465', '▲125', ORD(1)]] },
+    notes: { on: true, text: L5(
+      'Votos e porcentagens são do voto distrital; o voto proporcional aparece em separado na Wikipedia.\nCoalizão com o [[Komeito]] de 1999 a 2025.',
+      'Votes and percentages are constituency votes; proportional representation votes are listed separately on Wikipedia.\nIn coalition with [[Komeito]] from 1999 to 2025.',
+      'Votos y porcentajes corresponden al voto por distrito; el voto proporcional figura aparte en Wikipedia.\nEn coalición con [[Komeito]] de 1999 a 2025.',
+      'Voix et pourcentages du scrutin de circonscription ; le vote proportionnel figure à part sur Wikipédia.\nEn coalition avec le [[Komeito]] de 1999 à 2025.',
+      'Голоса и проценты — по одномандатным округам; голоса по партийным спискам приведены в Википедии отдельно.\nВ коалиции с [[Комэйто]] с 1999 по 2025 год.') }
+  }),
+  mpla: () => Object.assign(blank(), {
+    name: L5('Movimento Popular de Libertação de Angola', "People's Movement for the Liberation of Angola", 'Movimiento Popular de Liberación de Angola', 'Mouvement populaire de libération de l’Angola', 'Народное движение за освобождение Анголы'),
+    native: 'Movimento Popular de Libertação de Angola', abbr: L5('MPLA', 'MPLA', 'MPLA', 'MPLA', 'МПЛА'),
+    country: L5('[[Angola]]', '[[Angola]]', '[[Angola]]', '[[Angola]]', '[[Ангола]]'),
+    slogan: L5('"Paz, Trabalho e Liberdade"', '"Peace, Work and Liberty"', '"Paz, Trabajo y Libertad"', '« Paix, travail et liberté »', '«Мир, труд и свобода»'),
+    founded: L5('10 de dezembro de 1956', '10 December 1956', '10 de diciembre de 1956', '10 décembre 1956', '10 декабря 1956 года'),
+    website: 'mpla.ao',
+    colors: [{ id: uid(), hex: '#cc092f', name: L5('Vermelho', 'Red', 'Rojo', 'Rouge', 'Красный'), kind: 'o' }],
+    leaders: [
+      [L5('Presidente', 'Chairman', 'Presidente', 'Président', 'Председатель'), L5('[[João Lourenço]]', '[[João Lourenço]]', '[[João Lourenço]]', '[[João Lourenço]]', '[[Жуан Лоренсу]]')],
+      [L5('Secretário-geral', 'Secretary-General', 'Secretario general', 'Secrétaire général', 'Генеральный секретарь'), L5('Paulo Pombolo', 'Paulo Pombolo', 'Paulo Pombolo', 'Paulo Pombolo', 'Паулу Помболу')],
+      [L5('Fundadores', 'Founders', 'Fundadores', 'Fondateurs', 'Основатели'), L5('Ilídio Machado\n[[Viriato da Cruz]]\n[[Mário Pinto de Andrade]]\n[[Lúcio Lara]]', 'Ilídio Machado\n[[Viriato da Cruz]]\n[[Mário Pinto de Andrade]]\n[[Lúcio Lara]]', 'Ilídio Machado\n[[Viriato da Cruz]]\n[[Mário Pinto de Andrade]]\n[[Lúcio Lara]]', 'Ilídio Machado\n[[Viriato da Cruz]]\n[[Mário Pinto de Andrade]]\n[[Lúcio Lara]]', 'Илидиу Машаду\n[[Вириату да Круш]]\n[[Мариу Пинту де Андраде]]\n[[Лусиу Лара]]')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    ideo: [
+      L5('[[Socialismo democrático]]', '[[Democratic socialism]]', '[[Socialismo democrático]]', '[[Socialisme démocratique]]', '[[Демократический социализм]]'),
+      L5('Nacionalismo angolano', 'Angolan nationalism', 'Nacionalismo angoleño', 'Nationalisme angolais', 'Ангольский национализм'),
+      L5('[[Social-democracia]]', '[[Social democracy]]', '[[Socialdemocracia]]', '[[Social-démocratie]]', '[[Социал-демократия]]'),
+      L5('[[Pan-africanismo]]', '[[Pan-Africanism]]', '[[Panafricanismo]]', '[[Panafricanisme]]', '[[Панафриканизм]]'),
+      L5('[[Nacionalismo de esquerda]]', '[[Left-wing nationalism]]', '[[Nacionalismo de izquierda]]', '[[Nationalisme de gauche]]', '[[Левый национализм]]')
+    ].map(v => ({ id: uid(), v })),
+    pos: { text: L5('[[Centro-esquerda]] a [[esquerda]]', '[[Centre-left politics|Centre-left]] to [[left-wing politics|left-wing]]', '[[Centroizquierda]] a [[izquierda]]', '[[Centre gauche]] à [[gauche]]', 'От [[левоцентризм]]а до [[Левые|левых]]'), spec: true, val: -1.5, axes: false, social: '', fiscal: '', compass: true, cx: -3, cy: 4.5, ccap: true },
+    affil: [
+      [L5('Afiliação internacional', 'International affiliation', 'Afiliación internacional', 'Affiliation internationale', 'Международное объединение'), L5('[[Internacional Socialista]] (desde 2006)', '[[Socialist International]] (since 2006)', '[[Internacional Socialista]] (desde 2006)', '[[Internationale socialiste]] (depuis 2006)', '[[Социалистический интернационал]] (с 2006)')],
+      [L5('Afiliação africana', 'African affiliation', 'Afiliación africana', 'Affiliation africaine', 'Африканское объединение'), 'FLMSA\n[[CONCP]]']
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    wings: [
+      [L5('Ala jovem', 'Youth wing', 'Organización juvenil', 'Mouvement de jeunesse', 'Молодёжное крыло'), L5('[[Juventude do MPLA]]\nOrganização de Pioneiros Agostinho Neto', '[[Youth of MPLA]]\nAgostinho Neto Pioneer Organization', '[[Juventud del MPLA]]\nOrganización de Pioneros Agostinho Neto', '[[Jeunesse du MPLA]]\nOrganisation des pionniers Agostinho Neto', '[[Молодёжь МПЛА]]\nПионерская организация имени Агостиньо Нето')],
+      [L5('Ala feminina', "Women's wing", 'Ala femenina', 'Organisation féminine', 'Женское крыло'), L5('[[Organização da Mulher Angolana]]', '[[Organization of Angolan Women]]', '[[Organización de la Mujer Angoleña]]', '[[Organisation de la femme angolaise]]', '[[Организация ангольских женщин]]')],
+      [L5('Braço armado (histórico)', 'Armed wing (historical)', 'Brazo armado (histórico)', 'Branche armée (historique)', 'Вооружённое крыло (историческое)'), L5('[[Forças Armadas Populares de Libertação de Angola|FAPLA]] (1956–1993)', "[[People's Armed Forces of Liberation of Angola|FAPLA]] (1956–1993)", '[[Fuerzas Armadas Populares de Liberación de Angola|FAPLA]] (1956–1993)', '[[Forces armées populaires de libération de l’Angola|FAPLA]] (1956–1993)', '[[Народные вооружённые силы освобождения Анголы|ФАПЛА]] (1956–1993)')]
+    ].map(([t, n]) => ({ id: uid(), t, n })),
+    org: { hq: L5('[[Luanda]]', '[[Luanda]]', '[[Luanda]]', '[[Luanda]]', '[[Луанда]]'), news: "''[[Jornal de Angola]]''", think: '', members: fN(3000000), year: '2022', religion: '' },
+    seats: [[L5('Assembleia Nacional', 'National Assembly', 'Asamblea Nacional', 'Assemblée nationale', 'Национальное собрание'), 124, 220]].map(([t, s, n]) => ({ id: uid(), t, s, n })),
+    el: { on: true, title: L5('Assembleia Nacional', 'National Assembly', 'Asamblea Nacional', 'Assemblée nationale', 'Национальное собрание'), cols: [...I18N[ui.lang].box.elCols], rows: [
+      ['1992', fN(2124126), fP(53.74), '129/220', '▼44', ORD(1)],
+      ['2008', fN(5266216), fP(81.64), '191/220', '▲62', ORD(1)],
+      ['2012', fN(4135503), fP(71.85), '175/220', '▼16', ORD(1)],
+      ['2017', fN(4907057), fP(61.08), '150/220', '▼25', ORD(1)],
+      ['2022', fN(3209429), fP(51.17), '124/220', '▼26', ORD(1)]] },
+    notes: { on: true, text: L5(
+      'Ideologia histórica (1977–1990): [[comunismo]], [[marxismo-leninismo]] e [[socialismo científico]]; posição: [[extrema-esquerda]].\nEm 1980 e 1986 o MPLA era o único partido legal (eleições indiretas).',
+      'Historical ideology (1977–1990): [[communism]], [[Marxism–Leninism]] and [[scientific socialism]]; position: [[far-left]].\nIn 1980 and 1986 the MPLA was the sole legal party (indirect elections).',
+      'Ideología histórica (1977–1990): [[comunismo]], [[marxismo-leninismo]] y [[socialismo científico]]; posición: [[extrema izquierda]].\nEn 1980 y 1986 el MPLA era el único partido legal (elecciones indirectas).',
+      'Idéologie historique (1977–1990) : [[communisme]], [[marxisme-léninisme]] et [[socialisme scientifique]] ; positionnement : [[extrême gauche]].\nEn 1980 et 1986, le MPLA était le seul parti légal (élections indirectes).',
+      'Историческая идеология (1977–1990): [[коммунизм]], [[марксизм-ленинизм]] и [[научный социализм]]; позиция: [[ультралевые]].\nВ 1980 и 1986 годах МПЛА была единственной легальной партией (непрямые выборы).') }
   })
 };
-const PRESET_NAMES = { aurora: 'Partido da Aurora Democrática (PAD)', liberal: 'União Liberal Conservadora (ULC)', verde: 'Aliança Verde Federal (AVF)' };
+const PRESET_GROUPS = () => [
+  [t('presetFict'), {
+    aurora: L5('Partido da Aurora Democrática (PAD)', 'Democratic Dawn Party (PAD)', 'Partido de la Aurora Democrática (PAD)', 'Parti de l’Aube démocratique (PAD)', 'Партия Демократического рассвета (PAD)'),
+    liberal: L5('União Liberal Conservadora (ULC)', 'Liberal Conservative Union (ULC)', 'Unión Liberal Conservadora (ULC)', 'Union libérale-conservatrice (ULC)', 'Либерально-консервативный союз (ULC)'),
+    verde: L5('Aliança Verde Federal (AVF)', 'Federal Green Alliance (AVF)', 'Alianza Verde Federal (AVF)', 'Alliance verte fédérale (AVF)', 'Федеральный зелёный альянс (AVF)') }],
+  [t('presetReal'), {
+    cpsu: L5('Partido Comunista da União Soviética (PCUS)', 'Communist Party of the Soviet Union (CPSU)', 'Partido Comunista de la Unión Soviética (PCUS)', 'Parti communiste de l’Union soviétique (PCUS)', 'Коммунистическая партия Советского Союза (КПСС)'),
+    pnf: L5('Partido Nacional Fascista (PNF)', 'National Fascist Party (PNF)', 'Partido Nacional Fascista (PNF)', 'Parti national fasciste (PNF)', 'Национальная фашистская партия (PNF)'),
+    pap: L5('Partido de Ação Popular (PAP)', "People's Action Party (PAP)", 'Partido de Acción Popular (PAP)', 'Parti d’action populaire (PAP)', 'Партия народного действия (ПНД)'),
+    ldp: L5('Partido Liberal Democrata (PLD)', 'Liberal Democratic Party (LDP)', 'Partido Liberal Democrático (PLD)', 'Parti libéral-démocrate (PLD)', 'Либерально-демократическая партия (ЛДП)'),
+    mpla: L5('Movimento Popular de Libertação de Angola (MPLA)', "People's Movement for the Liberation of Angola (MPLA)", 'Movimiento Popular de Liberación de Angola (MPLA)', 'Mouvement populaire de libération de l’Angola (MPLA)', 'Народное движение за освобождение Анголы (МПЛА)') }]
+];
 
 let S = blank();
 
@@ -457,6 +739,11 @@ function boxHTML(live = false) {
       if (P.spec) pos += `<div class="ib-spec" role="img" aria-label="${esc(strip(P.text))}"><div class="ib-mark" style="left:${((+P.val + 3) / 6 * 100).toFixed(1)}%"></div></div>`;
       if (has(P.text) || P.spec || E) row(bl('position'), pos, 'ideology');
       if (P.axes) { row(bl('social'), inl(P.social), 'ideology'); row(bl('fiscal'), inl(P.fiscal), 'ideology'); }
+      if (P.compass) {
+        const L = B(), alt = `${bl('pcTitle')}: ${bl('pcEco')} ${pcNum(P.cx)}, ${bl('pcSoc')} ${pcNum(P.cy)}`;
+        full(`<div class="ib-ch">${esc(bl('pcTitle'))}</div><div class="ib-image"><img class="ib-pc" src="${svgURL(compassSVG(P.cx, P.cy, pcDot(), L))}" alt="${esc(alt)}" width="240" height="240"></div>`
+          + (P.ccap ? `<div class="ib-cap">${esc(bl('pcEco'))}: ${pcNum(P.cx)}<br>${esc(bl('pcSoc'))}: ${pcNum(P.cy)}</div>` : ''), 'ideology');
+      }
     },
     affil: () => S.affil.forEach(x => (has(x.n) || E) && row(inl(x.t) || '&nbsp;', inl(x.n), 'affil')),
     colors: () => {
@@ -471,7 +758,7 @@ function boxHTML(live = false) {
       if (sec('seats').head) header(inl(S.seatsHead) || bl('seatsHead'), 'seats');
       list.forEach(x => {
         const s = Math.max(0, +x.s || 0), n = Math.max(0, +x.n || 0), pct = n ? Math.min(100, s / n * 100) : 0, c = normHex(x.c) || headColor();
-        full(`${has(x.t) ? `<div class="ib-ch">${inl(x.t)}</div>` : ''}<div class="ib-bar" role="img" aria-label="${s} / ${n}"><div class="ib-fill" style="width:${pct.toFixed(2)}%;background-color:${c}"></div><div class="ib-num">${s.toLocaleString(S.boxLang)}&nbsp;/&nbsp;${n.toLocaleString(S.boxLang)}</div></div>`, 'seats');
+        full(`${has(x.t) ? `<div class="ib-ch">${inl(x.t)}</div>` : ''}<div class="ib-bar" role="img" aria-label="${s} / ${n}"><div class="ib-fill" style="width:${pct.toFixed(2)}%;background-color:${c}"></div><div class="ib-num"${pct >= 52 ? ` style="color:${autoText(c)}"` : ''}>${s.toLocaleString(S.boxLang)}&nbsp;/&nbsp;${n.toLocaleString(S.boxLang)}</div></div>`, 'seats');
       });
     },
     symbols: () => [['symbol', S.symbol], ['flag', S.flag]].forEach(([k, o]) => { const h = img(o, bl(k)); if (!h) return; if (sec('symbols').head) header(bl(k), 'symbols'); else rows.push(`<tr${go('symbols')}><th colspan="2" class="ib-full">${bl(k)}</th></tr>`); rows.push(`<tr${go('symbols')}><td colspan="2" class="ib-image">${h}</td></tr>`); }),
@@ -491,6 +778,11 @@ function boxHTML(live = false) {
       const before = rows.length; R[s.id]();
       if (rows.length > before) rows.splice(before, 0, `<tr${go(s.id)}><th colspan="2" class="ib-header">${bl('s_' + s.id)}</th></tr>`);
     } else R[s.id]();
+  }
+  /* notas no rodapé (equivale ao parâmetro footnotes) */
+  if (S.notes.on) {
+    const ls = String(S.notes.text || '').split('\n').map(x => x.trim()).filter(Boolean);
+    if (ls.length || E) rows.push(`<tr${go('notes')}><td colspan="2" class="ib-notes"><div class="ib-notes-h">${esc(bl('notes'))}</div>${ls.length ? `<ol>${ls.map(x => `<li>${inl(x)}</li>`).join('')}</ol>` : empty}</td></tr>`);
   }
   /* estilo do cabeçalho: neutro usa o cinza padrão das infoboxes */
   /* sem cor de partido = colorcode vazio na Wikipedia → "transparent" (sem preenchimento, texto #202122) */
@@ -595,13 +887,16 @@ function renderEditor() {
       ${fld(t('spec'), 'pos.spec', { type: 'check', re: 1 })}
       ${P.spec ? `<div class="spec-ed"><input type="range" data-k="pos.val" data-t="num" min="-3" max="3" step="0.5" value="${P.val}" aria-label="${esc(t('spec'))}" aria-valuetext="${esc(specLbls[Math.round(+P.val) + 3])}"><div class="lbls">${specLbls.filter((_, i) => i % 2 === 0 || i === 3).map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="row"><span class="mini" id="specLbl">${esc(specLbls[Math.round(+P.val) + 3])}</span><button class="btn sm" data-a="specuse">${t('specUse')}</button></div></div>` : ''}
       ${fld(t('axes'), 'pos.axes', { type: 'check', re: 1 })}
-      ${P.axes ? `<div class="grid2">${fld(t('fSocial'), 'pos.social')}${fld(t('fFiscal'), 'pos.fiscal')}</div>` : ''}`, S.ideo.length || ''),
+      ${P.axes ? `<div class="grid2">${fld(t('fSocial'), 'pos.social')}${fld(t('fFiscal'), 'pos.fiscal')}</div>` : ''}
+      ${fld(t('pc'), 'pos.compass', { type: 'check', re: 1 })}
+      ${P.compass ? pcEditor() : ''}`, S.ideo.length || ''),
     card('affil', t('cAffil'), listHTML('affil', t('addAffil')), S.affil.length || ''),
     card('wings', t('cWings'), listHTML('wings', t('addWing')), S.wings.length || ''),
     card('org', t('cOrg'), `${fld(t('fHq'), 'org.hq', { type: 'textarea', rows: 2 })}<div class="grid2">${fld(t('fNews'), 'org.news')}${fld(t('fThink'), 'org.think')}</div><div class="grid3">${fld(t('fMembers'), 'org.members')}${fld(t('fYear'), 'org.year')}<span></span></div>${fld(t('fReligion'), 'org.religion')}`),
     card('seats', t('cSeats'), `${fld(t('seatsHead'), 'seatsHead', { ph: bl('seatsHead') })}${listHTML('seats', t('addChamber'))}`, S.seats.length || ''),
     card('custom', t('cCustom'), listHTML('custom', t('addCustom')), S.custom.length || ''),
     card('el', t('cEl'), elEd(), S.el.on ? S.el.rows.length : ''),
+    card('notes', t('cNotes'), `${fld(t('notesOn'), 'notes.on', { type: 'check', re: 1 })}${S.notes.on ? fld(t('cNotes'), 'notes.text', { type: 'textarea', rows: 5, ph: t('notesPh') }) : ''}`, S.notes.on ? String(S.notes.text || '').split('\n').filter(x => x.trim()).length || '' : ''),
     card('look', t('cLook'), `<div class="grid2">${fld(t('boxLang'), 'boxLang', { type: 'select', re: 1, opts: LANG_OPTS })}${fld(t('fontFam'), 'look.ff', { type: 'select', opts: [['wiki', t('ffWiki')], ['sys', t('ffSys')], ['serif', t('ffSerif')]] })}</div>
       ${fld(t('width'), 'look.w', { type: 'range', min: 16, max: 36, step: .5, unit: 'em' })}
       ${fld(t('fontSize'), 'look.fs', { type: 'select', opts: [['n', t('fsN')], ['s', t('fsS')]] })}
@@ -638,6 +933,32 @@ function val(el) {
 }
 function itemOf(el) { const li = el.closest('.er'); if (!li) return null; const arr = S[li.dataset.l], i = arr.findIndex(x => x.id === li.dataset.id); return i < 0 ? null : { arr, i, x: arr[i], li, key: li.dataset.l }; }
 
+/* editor do compasso: clique/arraste no quadrado ou use os controles deslizantes (teclado) */
+function pcEditor() {
+  const P = S.pos, sl = (k, lbl) => `<label class="pc-sl"><span class="mini"><b>${esc(lbl)}</b></span><input type="range" data-k="pos.${k}" data-t="num" min="-10" max="10" step="0.25" value="${clampPC(P[k])}"><output>${pcNum(P[k])}</output></label>`;
+  return `<div class="pc-ed"><div id="pcEd" class="pc-pad" aria-hidden="true">${compassSVG(P.cx, P.cy, pcDot(), B())}</div>
+    <div class="pc-ctl">${sl('cx', t('pcEcoUi'))}${sl('cy', t('pcSocUi'))}
+    ${fld(t('pcCap'), 'pos.ccap', { type: 'check' })}<button class="btn" data-a="pccenter">${esc(t('pcCenter'))}</button></div></div>
+    <p class="mini" style="margin:0">${esc(t('pcNote'))}</p>`;
+}
+function pcSync() {
+  const pad = $('#pcEd'); if (pad) pad.innerHTML = compassSVG(S.pos.cx, S.pos.cy, pcDot(), B());
+  for (const k of ['cx', 'cy']) { const el = $(`[data-k="pos.${k}"]`); if (el) { el.value = clampPC(S.pos[k]); el.nextElementSibling.textContent = pcNum(S.pos[k]); } }
+}
+function pcPointer(e) {
+  const svg = $('#pcEd svg'); if (!svg) return;
+  const r = svg.getBoundingClientRect(), k = r.width / PC.vb;
+  const px = (e.clientX - r.left) / k, py = (e.clientY - r.top) / k;
+  S.pos.cx = clampPC((px - PC.a) / PC.s * 20 - 10); S.pos.cy = clampPC(10 - (py - PC.a) / PC.s * 20);
+  pcSync(); renderPreview(); commitSoon();
+}
+document.addEventListener('pointerdown', e => {
+  const pad = e.target.closest && e.target.closest('#pcEd'); if (!pad) return;
+  e.preventDefault(); pad.setPointerCapture(e.pointerId); pcPointer(e);
+  const mv = ev => pcPointer(ev), up = () => { pad.removeEventListener('pointermove', mv); pad.removeEventListener('pointerup', up); pad.removeEventListener('pointercancel', up); commit(); };
+  pad.addEventListener('pointermove', mv); pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+});
+
 function onEdit(e) {
   const el = e.target;
   if (el.dataset.k) {
@@ -645,6 +966,7 @@ function onEdit(e) {
     if (el.dataset.k === 'look.hc') { v = normHex(v) || ''; const cb = $('[data-a2="hcauto"]'); if (cb) cb.checked = false; }
     setK(el.dataset.k, v);
     const out = el.parentElement.querySelector('output'); if (out) out.textContent = v + (el.dataset.k === 'look.w' ? 'em' : el.type === 'range' && el.dataset.k !== 'pos.val' ? 'px' : '');
+    if (el.dataset.k === 'pos.cx' || el.dataset.k === 'pos.cy') { setK(el.dataset.k, clampPC(v)); pcSync(); }
     if (el.dataset.k === 'pos.val') { const l = B().pos[Math.round(v) + 3]; const s = $('#specLbl'); if (s) s.textContent = l; el.setAttribute('aria-valuetext', l); }
   } else if (el.dataset.f) {
     const it = itemOf(el); if (!it) return;
@@ -684,6 +1006,7 @@ function act(a, btn) {
     case 'mclose': closeModal(); return;
     case 'hs': S.look.hs = v; break;
     case 'tc': S.look.tc = v; break;
+    case 'pccenter': S.pos.cx = 0; S.pos.cy = 0; break;
     case 'specuse': S.pos.text = B().pos[Math.round(+S.pos.val) + 3]; break;
     case 'upload': ui.imgTarget = v; $('#fileImg').value = ''; $('#fileImg').click(); return;
     case 'imgdel': S[v].src = ''; break;
@@ -844,7 +1167,7 @@ function wikitext() {
   p('split', H('split')); p('merger', H('merger')); p('predecessor', H('pred')); p('successor', H('succ'));
   p('headquarters', S.org.hq); p('newspaper', S.org.news); p('think_tank', S.org.think);
   const W = S.wings.filter(x => has(x.n)), used = new Set();
-  [['youth_wing', /youth|juven|jove|jóve/i], ['student_wing', /student|estud/i], ['wing_women', /wom|femin|mujer|mulher/i], ['lgbt_wing', /lgbt/i]].forEach(([k, re]) => { const m = W.find(x => !used.has(x) && re.test(strip(x.t))); if (m) { used.add(m); p(k, m.n); } });
+  [['youth_wing', /youth|juven|jove|jóve|jeunes|молод/i], ['student_wing', /student|estud|étudi|студен/i], ['wing_women', /wom|femin|fémin|mujer|mulher|женск/i], ['lgbt_wing', /lgbt|лгбт/i]].forEach(([k, re]) => { const m = W.find(x => !used.has(x) && re.test(strip(x.t))); if (m) { used.add(m); p(k, m.n); } });
   W.filter(x => !used.has(x)).forEach((x, i) => { p(`wing${i + 1}_title`, x.t); p(`wing${i + 1}`, x.n); });
   p('membership', S.org.members); p('membership_year', S.org.year);
   p('ideology', pl(S.ideo.filter(x => has(x.v)).map(x => x.v)));
@@ -864,6 +1187,8 @@ function wikitext() {
   S.custom.forEach(x => { if (x.k === 'row' && has(x.v)) notes.push(`${strip(x.t)}: ${x.v}`); else if (x.k === 'full' && has(x.v)) notes.push(x.v); });
   o.push('}}');
   let out = o.join('\n');
+  if (S.notes.on) p('footnotes', String(S.notes.text || '').split('\n').map(x => x.trim()).filter(Boolean).join('<br />'));
+  if (S.pos.compass) notes.push(`${bl('pcTitle')}: ${bl('pcEco')} ${pcNum(S.pos.cx)}, ${bl('pcSoc')} ${pcNum(S.pos.cy)}`);
   if (notes.length) out += `\n<!-- Campos sem parâmetro equivalente na predefinição:\n${notes.map(n => '  ' + n).join('\n')}\n-->`;
   if (S.el.on && S.el.rows.length) out += `\n\n== ${strip(S.el.title) || bl('elections')} ==\n{| class="wikitable" style="text-align:center"\n! ${S.el.cols.join(' !! ')}\n${S.el.rows.map(r => '|-\n| ' + r.join(' || ')).join('\n')}\n|}`;
   return out;
@@ -907,7 +1232,7 @@ function applyI18n() {
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   $('#bUndo').title = $('#bUndo').ariaLabel = t('undo'); $('#bRedo').title = $('#bRedo').ariaLabel = t('redo');
   $('#bTheme').title = $('#bTheme').ariaLabel = t('theme'); $('#uiLang').title = t('uiLang');
-  $('#preset').innerHTML = `<option value="">${esc(t('presetPick'))}</option>${Object.entries(PRESET_NAMES).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}<option value="blank">${esc(t('presetBlank'))}</option>`;
+  $('#preset').innerHTML = `<option value="">${esc(t('presetPick'))}</option>${PRESET_GROUPS().map(([g, o]) => `<optgroup label="${esc(g)}">${Object.entries(o).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</optgroup>`).join('')}<option value="blank">${esc(t('presetBlank'))}</option>`;
   $('#uiLang').value = ui.lang;
 }
 

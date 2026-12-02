@@ -38,11 +38,13 @@ Le projet est enregistré automatiquement dans le navigateur (`localStorage`). P
 - **Images :** logo, drapeau du parti et symbole électoral, par envoi local (avec miniature) ou URL, avec largeur réglable, pleine largeur et légende.
 - **Couleurs officielles et de facto illimitées** (sélecteur + hex + nom) ; la première couleur officielle remplit l’en-tête.
 - **Listes dynamiques** (ajouter, retirer, glisser ou déplacer avec les flèches) : fonctions et dirigeants, filiation (scission, fusion, prédécesseur, successeur), idéologies, affiliations, organisations associées, chambres, champs personnalisés (ligne, en-tête ou texte large).
-- **Positionnement politique** en texte, avec **spectre visuel** facultatif et champs **social/économique** séparés.
+- **Positionnement politique** en texte, avec **spectre visuel** facultatif et champs **social/économique** séparés. Également facultative : une **boussole politique** à deux axes (économique gauche/droite × social libertaire/autoritaire, de −10 à +10) avec quadrants colorés. Faites glisser le point ou utilisez les curseurs. Elle apparaît dans l’infobox, dans le PNG et, en commentaire, dans le wikicode.
 - **Organisation :** siège, journal, think tank, adhérents + année, religion.
 - **Représentation :** chambres avec une barre de composition « sièges / total » (couleur de la barre réglable).
 - **Résultats électoraux :** tableau modifiable (lignes et colonnes libres) dans l’infobox.
 - **Ordre des sections** par glisser-déposer, avec la possibilité de masquer chaque section ou de lui donner un en-tête coloré.
+- **Notes (facultatif) :** une note par ligne, numérotées en bas de l’infobox et exportées comme `footnotes` dans le wikicode.
+- **Branche paramilitaire / branche armée** parmi les suggestions d’organisations, pour des partis réels ou hypothétiques.
 - **Afficher/masquer les champs vides.**
 - **Annuler/rétablir** (Ctrl+Z / Ctrl+Y) et **Effacer**.
 - **Exports :**
@@ -52,6 +54,7 @@ Le projet est enregistré automatiquement dans le navigateur (`localStorage`). P
   - **JSON** du projet (images incluses) pour enregistrer/ouvrir.
   - **Lien de partage :** le projet est compressé dans le lien lui-même (`#p=…`), sans serveur.
 - **Exemples fictifs :** Parti de l’Aube démocratique, Union libérale-conservatrice, Alliance verte fédérale.
+- **Exemples réels**, à partir des infobox de la Wikipédia en anglais (décembre 2026) : Parti communiste de l’Union soviétique, Parti national fasciste, Parti d’action populaire (Singapour), Parti libéral-démocrate (Japon) et MPLA (Angola). Ils utilisent toutes les fonctionnalités : couleurs, sièges, résultats électoraux, organisations associées, spectre, boussole et notes. Les positions sur la boussole sont des estimations éditoriales, pas des données de Wikipédia.
 - **Cinq langues :** portugais, anglais, espagnol, français et russe, chacune avec sa page (`/`, `/en/`, `/es/`, `/fr/`, `/ru/`) et son README. Le sélecteur de langue change de page sans perdre le projet, et les libellés de l’infobox peuvent être dans une autre langue que l’interface.
 - **Thème clair/sombre**, mise en page adaptative (onglets Éditeur/Aperçu sur mobile), navigation au clavier, libellés accessibles et focus visible.
 - **Fonctionne hors ligne** : aucun CDN ; `html2canvas` se trouve dans `vendor/`.
@@ -71,12 +74,11 @@ tools/gen-langs.py         génère en/ es/ fr/ ru/index.html à partir de index
 style.css                  styles de l’interface
 script.js                  état, éditeur, infobox (CSS dans BOX_CSS), exports, traductions (I18N)
 vendor/html2canvas.min.js  html2canvas 1.4.1 (MIT)
-.github/workflows/pages.yml  vérification + publication sur GitHub Pages
 ```
 
 Le CSS de l’infobox se trouve dans `script.js` (constante `BOX_CSS`) afin que l’aperçu, le PNG et le HTML exporté utilisent exactement les mêmes règles.
 
-Les pages de langue utilisent les mêmes `style.css`, `script.js` et `vendor/` que la racine. Après avoir modifié `index.html`, lancez `python3 tools/gen-langs.py` pour les mettre à jour ; GitHub Actions refuse le push si elles ne sont pas à jour.
+Les pages de langue utilisent les mêmes `style.css`, `script.js` et `vendor/` que la racine. Après avoir modifié `index.html`, lancez `python3 tools/gen-langs.py` pour les mettre à jour .
 
 ## Crédits
 

@@ -1,5 +1,7 @@
 # Changelog
 
+**Idiomas:** Português · [English](en/CHANGELOG.md) · [Español](es/CHANGELOG.md) · [Français](fr/CHANGELOG.md) · [Русский](ru/CHANGELOG.md)
+
 ## v2.0 — versão avançada (dezembro de 2026)
 
 - **Compasso político (opcional):** eixo econômico (esquerda/direita) × eixo social (libertário/autoritário), de −10 a +10, com quadrantes coloridos. O ponto pode ser arrastado ou ajustado pelos controles deslizantes. Aparece na caixa, no PNG, no HTML e, como comentário, no wikitext.
